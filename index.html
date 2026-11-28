@@ -142,6 +142,30 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 @media(min-width:1017px){.bans>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}}
 @media(max-width:800px){.ov{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ph{margin:8px 6px 12px;box-shadow:0 0 0 5px #f7c9dc,0 0 0 7px var(--navy)}.lead .ph{box-shadow:0 0 0 5px var(--yel),0 0 0 7px var(--navy)}.role{font-size:11.5px;padding:0 6px}}
+.ask{background:var(--cream);border:3px solid var(--navy);border-radius:30px;padding:24px;box-shadow:7px 7px 0 #249a86;max-width:860px;margin-bottom:24px}
+.askl{display:block;font:400 26px "Lobster",cursive;color:#249a86;margin-bottom:10px}
+#askq{width:100%;font:17px/1.5 "Itim",sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--navy);border-radius:18px;padding:14px 16px;resize:vertical;min-height:96px}
+#askq:focus{outline:3px solid var(--yel2);outline-offset:2px}
+.askb{margin:14px 0 4px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px;box-shadow:2px 2px 0 var(--navy)}
+.sugh{margin:16px 0 8px;color:var(--soft);font-size:15px}
+.sg{background:#fff;border:2px solid var(--navy);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.sg.top{background:#d6f3ea}
+.sg.none{background:#fde9f1}
+.sg b{display:block;font-size:17px;margin-bottom:4px;color:var(--navy)}
+.sg p{margin:0 0 10px;max-width:none}.sg.none p{margin:0}
+.saved{background:var(--cream);border:3px solid var(--navy);border-radius:30px;padding:20px 24px;box-shadow:7px 7px 0 #e98fb8;max-width:860px;margin-bottom:28px}
+.savedh{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.savedh h3{margin:0}
+#savedlist{margin:12px 0 0;padding-left:22px}
+#savedlist li{padding:8px 0;border-bottom:1.5px dashed #e3cfa9}
+#savedlist li>*{vertical-align:top}
+#savedlist li{display:list-item}
+#savedlist li div{display:inline-block;width:calc(100% - 52px)}
+#savedlist small{display:block;font-size:13.5px}
+#savedlist small.ok{color:#1d7f6e}#savedlist small.no{color:#c2456a}
+.x{float:right;width:44px;height:44px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:400 22px "Bungee";cursor:pointer}
+.faqh{font-size:30px;color:var(--navy);margin-top:8px}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -232,6 +256,18 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 
 <section class="band dots-t pinkh" id="hoi-dap"><div class="wrap">
 <h2>Giải đáp thắc mắc</h2>
+<div class="ask">
+<label for="askq" class="askl">Nhập câu hỏi của thành viên</label>
+<textarea id="askq" rows="3" placeholder="Ví dụ: Em bị ốm, có được xin trễ deadline không ạ?"></textarea>
+<div class="row askb"><button class="btn" id="asksave">Lưu câu hỏi</button><button class="btn ghost" id="askclear">Xóa ô nhập</button></div>
+<div id="sug" aria-live="polite"></div>
+</div>
+<div class="saved" id="savedwrap" hidden>
+<div class="savedh"><h3>Câu hỏi đã ghi lại <span id="savedn"></span></h3><div class="row"><button class="btn ghost sm" id="savedcopy">Sao chép danh sách</button><button class="btn ghost sm" id="savedclr">Xóa hết</button></div></div>
+<ol id="savedlist"></ol>
+<p class="note">Danh sách chỉ lưu trên trình duyệt của máy này.</p>
+</div>
+<h3 class="faqh">Câu hỏi thường gặp</h3>
 <div id="faq" style="max-width:860px"></div>
 </div></section>
 
@@ -278,8 +314,52 @@ const sil='<svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx=
 const mem=(m,cls='')=>`<figure class="mem ${cls}"><div class="ph">${sil}<img src="${m[2]}" alt="${m[0]}" onerror="this.remove()"></div><figcaption><b>${m[0]}</b><span class="role">${m[1]}</span></figcaption></figure>`;
 $('bdh').innerHTML=BDH.map((m,i)=>mem(m,i===1?'lead':'')).join('');
 $('bans').innerHTML=BANS.map(b=>`<div class="bancard"><h3 class="tn">Team ${b[0]}</h3><span class="bt" style="background:${b[2]}">${b[1]}</span><div class="mems">${[b[3][1],b[3][0],b[3][2]].map((m,i)=>mem(m,i===1?'lead':'')).join('')}</div></div>`).join('');
-const faq=[["Mình bận thi, có được tạm nghỉ không?","Được. Gửi đơn hoặc tin nhắn xin tạm ngừng (on-leave) cho Trưởng ban trước ít nhất 3 ngày."],["Sợ không kịp deadline thì làm sao?","Báo Trưởng ban trước deadline ít nhất 12 giờ, nêu lý do và thời gian cam kết nộp lại. Báo sớm luôn tốt hơn im lặng."],["Mình phải vắng một buổi họp thì sao?","Nhắn người phụ trách trước ít nhất 4 giờ. Sau đó đọc biên bản họp và tự cập nhật phần việc của mình."],["Điểm được tính như thế nào và ai tính?","Mỗi tháng bắt đầu từ 100 điểm. Ban Nhân sự tổng hợp dựa trên minh chứng thực tế và cập nhật định kỳ để mọi người kiểm tra."],["Nếu mình thấy điểm bị tính sai?","Bạn có thể khiếu nại trong vòng 3 ngày kể từ khi bảng điểm được công bố, kèm minh chứng."],["Bao nhiêu điểm thì được nhận Certificate?","Từ 130 điểm trở lên. Từ 150 điểm bạn nhận mức Certificate cao hơn theo vai trò; dưới 130 điểm thì không đủ điều kiện."],["Thông báo của dự án được gửi ở đâu?","Qua các kênh chính thức do BTC lập (Discord/Zalo/Messenger). Nhớ thả icon hoặc phản hồi trong 12 – 24 giờ."],["Bạn bè muốn ủng hộ tiền cho dự án, mình nhận giúp được không?","Không nên. Mọi khoản đóng góp phải đi qua Ban Tài chính – Đối ngoại để đảm bảo minh bạch."]];
-$('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><div><p style="margin:0">${f[1]}</p></div></details>`).join('');
+const KB=[
+["Mình bận thi, có được tạm nghỉ không?","Được. Gửi đơn hoặc tin nhắn xin tạm ngừng hoạt động (on-leave) cho Trưởng ban trước ít nhất 3 ngày.","thi cu on leave tam nghi tam ngung nghi phep ban hoc ky thi nghi mot thoi gian",1],
+["Sợ không kịp deadline thì làm sao?","Báo Trưởng ban trước deadline ít nhất 12 giờ (trừ trường hợp bất khả kháng), nêu lý do và thời gian cam kết nộp lại. Các lý do như “quên”, “bận học” mà không báo trước, “không thấy tin nhắn” sẽ không được chấp nhận.","deadline tre han gia han khong kip nop muon om benh suc khoe xin them thoi gian",1],
+["Mình phải vắng một buổi họp thì sao?","Nhắn người phụ trách trước giờ họp/sự kiện ít nhất 4 giờ. Vắng có lý do vẫn phải xem lại biên bản họp và tự cập nhật công việc. Vắng họp/training không lý do, không xin phép bị trừ 4 điểm.","vang hop xin vang nghi hop training buoi hop khong di hop duoc",1],
+["Điểm được tính như thế nào và ai tính?","Mỗi tháng bắt đầu từ 100 điểm, cộng/trừ theo mức hoàn thành nhiệm vụ, tinh thần trách nhiệm và sự tham gia. Certificate xét theo 3 cột: Chuyên môn, Task Bump/Seeding và Điểm chung. Ban Nhân sự tổng hợp dựa trên minh chứng thực tế.","diem tinh diem cach tinh bang diem ai cham 100 diem cong tru",1],
+["Nếu mình thấy điểm bị tính sai?","Bạn có thể khiếu nại trong vòng 3 ngày kể từ khi bảng điểm được công bố, kèm minh chứng (file, tin nhắn, ảnh chụp).","sai diem khieu nai tinh nham thieu diem phuc khao",1],
+["Bao nhiêu điểm thì được nhận Certificate?","Từ 130 điểm trở lên là đủ điều kiện. Từ 150 điểm nhận mức Certificate cao hơn theo vai trò (Core Team: có mộc đỏ từ Nhà Bảo trợ pháp lý). Dưới 130 điểm không đủ điều kiện.","certificate chung nhan giay chung nhan 130 150 cert xep loai",1],
+["Thông báo của dự án được gửi ở đâu?","Qua các kênh chính thức do BTC lập (Discord/Zalo/Messenger). Thành viên cần thả icon hoặc phản hồi thông báo cần xác nhận trong 12 – 24 giờ.","thong bao kenh discord zalo messenger group nhom chat phan hoi tha icon",1],
+["Bạn bè muốn ủng hộ tiền cho dự án, mình nhận giúp được không?","Không được. Tuyệt đối không tự ý thu/chi hay nhận tiền quyên góp, tài trợ dưới hình thức cá nhân. Mọi khoản phải đi qua Ban Tài chính – Đối ngoại.","ung ho tien quyen gop tai tro dong gop nhan tien chuyen khoan tai chinh",1],
+["Mình muốn rời dự án thì cần làm gì?","Thông báo trước 7 ngày và bàn giao toàn bộ công việc, tài nguyên, file thiết kế, thông tin đang giữ cho người kế nhiệm trước khi rời đi.","roi du an nghi han out resign thoi khong tham gia nua",0],
+["Mình có được chuyển task cho bạn khác làm không?","Không tự ý bàn giao nhiệm vụ cho người khác khi chưa thông báo và được Trưởng ban/người quản lý trực tiếp phê duyệt.","chuyen task nho ban lam ho ban giao nhiem vu doi task",0],
+["Đi họp muộn có bị trừ điểm không?","Có. Đến muộn họp hoặc trễ ca trực sự kiện mà không báo trước bị trừ 1 điểm/lần. Tham gia đầy đủ, đúng giờ được cộng 1 điểm/lần.","muon tre gio den tre hop muon ca truc",0],
+["Bump/seeding là gì và được tính điểm ra sao?","Là các nhiệm vụ tương tác, chia sẻ bài theo yêu cầu của Ban Truyền thông. Đúng hạn +1, làm sớm +2, chia sẻ lên story/cộng đồng +3, kêu gọi bạn bè tương tác +3. Sai cú pháp/thiếu hashtag -1, trễ 1–3 ngày -2, trễ quá 3 ngày hoặc bỏ qua -3.","bump seeding chia se story hashtag tuong tac bai dang share",0],
+["Có được chia sẻ tài liệu của dự án ra ngoài không?","Không. Không tự ý chia sẻ tài liệu nội bộ, kế hoạch chưa công bố, danh sách nhà tài trợ/hảo tâm hay thông tin cá nhân của các em nhỏ. Vi phạm bị trừ 10 điểm và xem xét khai trừ.","chia se tai lieu bao mat noi bo thong tin ra ngoai dang anh cac em nho",0],
+["Có được dùng logo, tên Vươn Hạ cho việc riêng không?","Không, khi chưa có sự đồng ý của Ban Điều hành. Không dùng danh nghĩa, logo hay kênh truyền thông của dự án cho mục đích thương mại hoặc cá nhân.","logo ten du an danh nghia ban hang ca nhan quang cao",0],
+["Vi phạm nội quy thì bị xử lý thế nào?","Có 3 mức: Mức 1 Nhắc nhở (trễ deadline lần đầu, vắng họp không báo 1 lần…), Mức 2 Cảnh cáo (trễ 2–3 lần, bỏ họp/sự kiện không phép…), Mức 3 Khai trừ (gian lận tài chính, lộ tài liệu mật, “ghost” quá 5 ngày…).","vi pham ky luat xu ly canh cao nhac nho khai tru phat",0],
+["Mình không liên lạc được mấy ngày có sao không?","Nên báo trước. Biến mất hoàn toàn (ghost) không thể liên lạc quá 5 ngày là vi phạm Mức 3 – chấm dứt tư cách thành viên.","ghost mat lien lac khong online bien mat khong tra loi",0],
+["Thành viên được quyền lợi gì khi tham gia?","Được trực tiếp vận hành các sự kiện Mùa 1, được training kỹ năng, tự do đề xuất ý tưởng, nhận Certificate, được ưu tiên lên vị trí quản lý ở các mùa sau, áo sự kiện và merch độc quyền theo mức điểm.","quyen loi duoc gi loi ich tham gia merch ao ao su kien dong phuc qua tang",0],
+["Vươn Hạ Mùa 1 có những hoạt động nào?","Ba hoạt động chính: Tiền sự kiện gây quỹ “Khúc Hạ”, Giải bóng đá Vươn Hạ và Sự kiện trao yêu thương cho các em nhỏ tại Trung tâm Bảo trợ và Công tác xã hội tỉnh.","hoat dong su kien khuc ha bong da trao yeu thuong lich",0]];
+$('faq').innerHTML=KB.filter(f=>f[3]).map(f=>`<details><summary>${f[0]}</summary><div><p style="margin:0">${f[1]}</p></div></details>`).join('');
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ');
+const STOP=new Set('a ah em anh chi minh ban toi la co khong ko k thi va voi cho cua duoc nhu the nao gi sao ai neu khi de o tai vay nhe oi roi se can phai nhung cac mot nay do kia ha nhi vao ra len lam bao gio luc nhan muon biet hoi cai dau'.split(' '));
+const KBN=KB.map(f=>({q:' '+norm(f[0])+' ',k:' '+norm(f[2])+' '}));
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DF={};KBN.forEach(e=>new Set((e.q+e.k).split(' ').filter(Boolean)).forEach(x=>DF[x]=(DF[x]||0)+1));
+const idf=x=>Math.log(1+KB.length/(DF[x]||KB.length));
+const match=txt=>{const w=norm(txt).split(/\s+/).filter(x=>x&&!STOP.has(x));if(!w.length)return[];
+const raw=norm(txt).split(/\s+/).filter(Boolean),bi=raw.slice(1).map((x,i)=>raw[i]+' '+x).filter(x=>!x.split(' ').every(y=>STOP.has(y)));
+const r=KBN.map((e,i)=>{let s=0;for(const x of new Set(w)){if(e.k.includes(' '+x+' '))s+=idf(x);else if(e.q.includes(' '+x+' '))s+=idf(x)*.6}for(const x of new Set(bi)){if(e.k.includes(' '+x+' ')||e.q.includes(' '+x+' '))s+=3}return{i,s}}).sort((a,b)=>b.s-a.s);
+const top=r[0].s;return top<2.2?[]:r.filter(x=>x.s>=Math.max(2.2,top*.55)).slice(0,3)};
+const sugEl=$('sug'),askq=$('askq');
+const showSug=()=>{const t=askq.value.trim();if(!t){sugEl.innerHTML='';return}
+const r=match(t);
+sugEl.innerHTML=r.length?`<p class="sugh">Gợi ý trả lời (${r.length})</p>`+r.map((x,n)=>`<div class="sg${n?'':' top'}"><b>${KB[x.i][0]}</b><p>${KB[x.i][1]}</p><button class="btn ghost sm cp" data-i="${x.i}">Sao chép câu trả lời</button></div>`).join(''):'<div class="sg none"><b>Chưa có câu trả lời sẵn</b><p>Bấm “Lưu câu hỏi” để ghi lại và hỏi lại Ban Tổ chức. Xem thêm trong <a href="#noi-quy">Nội quy &amp; Bảng tính điểm</a>.</p></div>'};
+let tm;askq.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(showSug,180)});
+sugEl.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(KB[+b.dataset.i][1]);b.textContent='Đã sao chép!'}catch(_){b.textContent='Không sao chép được'}setTimeout(()=>b.textContent='Sao chép câu trả lời',1500)});
+let saved=[];try{saved=JSON.parse(localStorage.getItem('vh-qs')||'[]')}catch(_){}
+const store=()=>{try{localStorage.setItem('vh-qs',JSON.stringify(saved))}catch(_){}};
+const drawSaved=()=>{$('savedwrap').hidden=!saved.length;$('savedn').textContent=`(${saved.length})`;
+$('savedlist').innerHTML=saved.map((q,i)=>{const r=match(q);return`<li><div><span>${esc(q)}</span><small class="${r.length?'ok':'no'}">${r.length?'Có gợi ý: '+KB[r[0].i][0]:'Chưa có câu trả lời – cần hỏi BTC'}</small></div><button class="x" data-i="${i}" aria-label="Xóa câu hỏi">×</button></li>`}).join('')};
+$('asksave').onclick=()=>{const t=askq.value.trim();if(!t){askq.focus();return}saved.unshift(t);store();drawSaved();askq.value='';showSug()};
+$('askclear').onclick=()=>{askq.value='';showSug();askq.focus()};
+$('savedlist').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;saved.splice(+b.dataset.i,1);store();drawSaved()});
+$('savedclr').onclick=()=>{saved=[];store();drawSaved()};
+$('savedcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(saved.map((q,i)=>`${i+1}. ${q}`).join('\n'));b.textContent='Đã sao chép!'}catch(_){b.textContent='Không sao chép được'}setTimeout(()=>b.textContent='Sao chép danh sách',1500)};
+drawSaved();
 const Q=[["Thông điệp của Vươn Hạ là gì?",["Người trẻ đồng hành cùng cộng đồng","Mùa hạ rực rỡ","Sống xanh mỗi ngày"],0],["Tiền sự kiện gây quỹ của Mùa 1 tên là gì?",["Hạ Vàng","Khúc Hạ","Nắng Hạ"],1],["Muốn xin gia hạn deadline, cần báo Trưởng ban trước ít nhất bao lâu?",["2 giờ","12 giờ","3 ngày"],1],["Mỗi thành viên bắt đầu tháng với bao nhiêu điểm?",["50","100","150"],1],["Cần tối thiểu bao nhiêu điểm để được xét Certificate?",["100","120","130"],2],["Xin vắng họp phải nhắn trước ít nhất bao lâu?",["4 giờ","30 phút","1 tuần"],0],["Muốn rời dự án, cần thông báo trước bao nhiêu ngày?",["3 ngày","7 ngày","14 ngày"],1],["Hoạt động trọng tâm của Mùa 1 là gì?",["Giải bóng đá","Sự kiện trao yêu thương","Hội chợ đồ cũ"],1]];
 let qi=0,qs=0,qa=false;
 const qr=()=>{if(qi>=Q.length){$('qprog').textContent='';$('qq').textContent=`Hoàn thành! Bạn đúng ${qs}/${Q.length} câu.`;$('qo').innerHTML='';$('qn').textContent='Chơi lại';return}
