@@ -166,13 +166,44 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 #savedlist small.ok{color:#1d7f6e}#savedlist small.no{color:#c2456a}
 .x{float:right;width:44px;height:44px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:400 22px "Bungee";cursor:pointer}
 .faqh{font-size:30px;color:var(--navy);margin-top:8px}
+.deck{max-width:1100px;margin:10px auto 0}
+.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:3px solid var(--navy);border-radius:30px;box-shadow:8px 8px 0 var(--pink2);background:var(--cream);outline:none}
+.stage::-webkit-scrollbar{display:none}
+.stage:focus-visible{outline:3px solid var(--yel2);outline-offset:4px}
+.sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;aspect-ratio:16/9;display:grid;place-items:center;padding:clamp(18px,4vw,48px);position:relative;overflow:hidden;background:radial-gradient(circle,#fff 1.8px,transparent 2.2px) 0 0/14px 14px,linear-gradient(var(--cream),#fbe7a1)}
+.sl:nth-child(even){background:radial-gradient(circle,#fff9 1.8px,transparent 2.2px) 0 0/14px 14px,#bfe8dd}
+.sl.cover,.sl.end{background:radial-gradient(circle,#fff9 1.8px,transparent 2.2px) 0 0/14px 14px,#f7c9dc;text-align:center}
+.sl::before,.sl::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#fbe7a1;border:3px solid var(--navy);box-shadow:30px 10px 0 -3px #fde9f1,-30px 14px 0 -6px #e98fb8;bottom:-60px;left:-30px}
+.sl::after{left:auto;right:-20px;top:-70px;bottom:auto;background:#f2a516}
+.slin{position:relative;z-index:1;width:100%}
+.slin.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.gn{display:inline-grid;place-items:center;width:clamp(48px,6vw,72px);height:clamp(48px,6vw,72px);font:400 clamp(24px,3.4vw,40px) "Bungee";background:var(--yel);border:3px solid var(--navy);border-radius:50%;box-shadow:3px 3px 0 var(--navy);margin-bottom:8px}
+.gt{font:400 clamp(34px,5.6vw,72px)/1.05 "Lobster",cursive;color:#fff;-webkit-text-stroke:2px var(--navy);paint-order:stroke fill;text-shadow:4px 4px 0 var(--pink2);margin:0 0 6px}
+.cover .gt,.end .gt{font-size:clamp(48px,9vw,110px);color:var(--yel)}
+.gs{font-size:clamp(16px,2vw,22px);margin:0 auto 12px;color:var(--navy)}
+.gm{display:flex;flex-wrap:wrap;gap:8px}
+.gm span{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:4px 12px;font-size:clamp(13px,1.4vw,16px);line-height:1.3}
+.gm small{display:block;font-size:12px;color:var(--soft)}
+.gl{margin:0;padding:0;list-style:none;counter-reset:g;display:grid;gap:clamp(6px,1vw,12px);font-size:clamp(15px,1.8vw,21px);line-height:1.35}
+.gl li{background:#fff;border:2.5px solid var(--navy);border-radius:18px;padding:clamp(8px,1.2vw,14px) clamp(12px,1.6vw,18px);box-shadow:3px 3px 0 var(--navy);text-align:left}
+ol.gl li{counter-increment:g;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+ol.gl li::before{content:counter(g);font:400 15px/26px "Bungee";width:28px;height:28px;text-align:center;border-radius:50%;background:var(--pink2);color:#fff}
+.cover .gl,.end .gl{max-width:720px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:20px}
+.dots{display:flex;gap:6px}
+.dots button{width:16px;height:16px;padding:0;border-radius:50%;border:2.5px solid var(--navy);background:#fff;cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;inset:-14px}
+.dots button[aria-current=true]{background:var(--pink2);width:32px;border-radius:99px}
+.deck:fullscreen{max-width:none;background:#bfe8dd;display:flex;flex-direction:column;justify-content:center;padding:2vh 3vw}
+.deck:fullscreen .stage{flex:1}.deck:fullscreen .sl{aspect-ratio:auto}
+@media(max-width:760px){.sl{aspect-ratio:auto;min-height:440px}.slin.two{grid-template-columns:minmax(0,1fr)}.cover .gl,.end .gl{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav><div class="wrap"><b>Vươn Hạ</b>
-<a href="#gioi-thieu">Giới thiệu</a><a href="#hoat-dong">Hoạt động</a><a href="#core">Core / Ban</a><a href="#noi-quy">Nội quy</a><a href="#tinh-diem">Tính điểm</a><a href="#hoi-dap">Hỏi đáp</a><a href="#game">Game</a></div></nav>
+<a href="#gioi-thieu">Giới thiệu</a><a href="#hoat-dong">Hoạt động</a><a href="#core">Core / Ban</a><a href="#noi-quy">Nội quy</a><a href="#tinh-diem">Tính điểm</a><a href="#hoi-dap">Hỏi đáp</a><a href="#game">Game time</a></div></nav>
 
 <header class="band hero dots-p"><div class="wrap">
 <svg viewBox="0 0 1100 470" role="img" aria-label="Chữ VƯƠN HẠ trên nền mây hồng, hoa cam và tia sét vàng">
@@ -202,7 +233,7 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 </svg>
 <div class="txt">
 <p class="lede">Người trẻ đồng hành cùng cộng đồng. Chào mừng bạn đến với buổi Bonding đầu tiên – nơi chúng mình làm quen, hiểu dự án và cùng nhau chơi thật vui!</p>
-<div class="row"><a class="btn" href="#game">Vào chơi game</a><a class="btn ghost" href="#gioi-thieu">Tìm hiểu dự án</a></div>
+<div class="row"><a class="btn" href="#game">Game time</a><a class="btn ghost" href="#gioi-thieu">Tìm hiểu dự án</a></div>
 </div>
 </div></header>
 
@@ -272,14 +303,18 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 </div></section>
 
 <section class="band dots-p tealh" id="game"><div class="wrap">
-<h2>Góc game online</h2>
-<p class="lede">Bốn trò chơi nhẹ nhàng để chơi cùng nhau qua Google Meet/Zoom: một người chia sẻ màn hình, cả nhóm cùng trả lời.</p>
-<div class="games">
-<div class="game"><h3><i>1</i>Hiểu Vươn Hạ chưa?</h3><p class="note" id="qprog"></p><p style="font-weight:700" id="qq"></p><div id="qo"></div><div class="row" style="margin-top:10px"><button class="btn" id="qn">Câu tiếp</button></div></div>
-<div class="game"><h3><i>2</i>Vòng quay thử thách</h3><p class="note">Gọi tên một bạn, bấm quay – bạn đó thực hiện thử thách trên mic/cam.</p><div class="wheel"><svg viewBox="-150 -150 300 300" id="wh"></svg></div><div class="res" id="wr" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn" id="spin">Quay!</button></div></div>
-<div class="game"><h3><i>3</i>Đoán chữ mùa hạ</h3><p class="note" id="hint"></p><div class="word" id="word"></div><p class="res" id="hs" aria-live="polite"></p><div class="keys" id="keys"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="hn">Từ mới</button></div></div>
-<div class="game"><h3><i>4</i>Bingo làm quen</h3><p class="note">Hỏi nhau trong phòng họp: tìm được bạn khớp ô nào thì đánh dấu ô đó. Đủ 1 hàng ngang, dọc hoặc chéo là BINGO!</p><div class="bingo" id="bingo"></div><p class="res" id="bs" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="btn ghost" id="bn">Xáo thẻ mới</button></div></div>
-</div></div></section>
+<h2>Game time</h2>
+<p class="lede">Bộ slide dẫn game cho buổi Bonding – chia sẻ màn hình trên Google Meet/Zoom và chuyển slide bằng phím mũi tên.</p>
+<div class="deck" id="deck">
+<div class="stage" id="stage" tabindex="0" aria-roledescription="trình chiếu" aria-label="Slide Game time"></div>
+<div class="ctrl">
+<button class="btn ghost" id="gprev" aria-label="Slide trước">‹ Trước</button>
+<div class="dots" id="gdots"></div>
+<button class="btn" id="gnext" aria-label="Slide sau">Sau ›</button>
+<button class="btn ghost" id="gfull">Toàn màn hình</button>
+</div>
+</div>
+</div></section>
 
 <section class="band dots-y"><div class="wrap">
 <h2>Tài liệu buổi Bonding</h2>
@@ -360,36 +395,26 @@ $('savedlist').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b
 $('savedclr').onclick=()=>{saved=[];store();drawSaved()};
 $('savedcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(saved.map((q,i)=>`${i+1}. ${q}`).join('\n'));b.textContent='Đã sao chép!'}catch(_){b.textContent='Không sao chép được'}setTimeout(()=>b.textContent='Sao chép danh sách',1500)};
 drawSaved();
-const Q=[["Thông điệp của Vươn Hạ là gì?",["Người trẻ đồng hành cùng cộng đồng","Mùa hạ rực rỡ","Sống xanh mỗi ngày"],0],["Tiền sự kiện gây quỹ của Mùa 1 tên là gì?",["Hạ Vàng","Khúc Hạ","Nắng Hạ"],1],["Muốn xin gia hạn deadline, cần báo Trưởng ban trước ít nhất bao lâu?",["2 giờ","12 giờ","3 ngày"],1],["Mỗi thành viên bắt đầu tháng với bao nhiêu điểm?",["50","100","150"],1],["Cần tối thiểu bao nhiêu điểm để được xét Certificate?",["100","120","130"],2],["Xin vắng họp phải nhắn trước ít nhất bao lâu?",["4 giờ","30 phút","1 tuần"],0],["Muốn rời dự án, cần thông báo trước bao nhiêu ngày?",["3 ngày","7 ngày","14 ngày"],1],["Hoạt động trọng tâm của Mùa 1 là gì?",["Giải bóng đá","Sự kiện trao yêu thương","Hội chợ đồ cũ"],1]];
-let qi=0,qs=0,qa=false;
-const qr=()=>{if(qi>=Q.length){$('qprog').textContent='';$('qq').textContent=`Hoàn thành! Bạn đúng ${qs}/${Q.length} câu.`;$('qo').innerHTML='';$('qn').textContent='Chơi lại';return}
-const q=Q[qi];qa=false;$('qprog').textContent=`Câu ${qi+1}/${Q.length} · Điểm: ${qs}`;$('qq').textContent=q[0];$('qn').textContent='Câu tiếp';
-$('qo').innerHTML=q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')};
-$('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||qa)return;qa=true;const a=Q[qi][2];const bs=$('qo').querySelectorAll('button');bs[a].classList.add('ok');if(+b.dataset.i===a)qs++;else b.classList.add('no');$('qprog').textContent=`Câu ${qi+1}/${Q.length} · Điểm: ${qs}`});
-$('qn').onclick=()=>{if(qi>=Q.length){qi=0;qs=0}else qi++;qr()};qr();
-const W=["Hát 1 câu bài hát mùa hè","Kể 1 kỷ niệm đáng nhớ","Bắt chước giọng 1 bạn trong nhóm","Giới thiệu bản thân bằng 3 emoji","Khen 1 thành viên bất kỳ","Nhảy 5 giây trên cam","Nói câu slogan của Vươn Hạ","Kể 1 sở thích ít ai biết"];
-const cols=["#fbe7a1","#bfe8dd","#ffd66b","#f2a516","#249a86","#fff8ef","#d6f3ea","#f2a516"];
-const n=W.length,a=2*Math.PI/n;
-$('wh').innerHTML=W.map((w,i)=>{const s=i*a-Math.PI/2,e=s+a,x1=140*Math.cos(s),y1=140*Math.sin(s),x2=140*Math.cos(e),y2=140*Math.sin(e),m=(i+.5)*a*180/Math.PI-90;
-return `<path d="M0 0L${x1} ${y1}A140 140 0 0 1 ${x2} ${y2}Z" fill="${cols[i]}" stroke="#16284a" stroke-width="2"/><text transform="rotate(${m}) translate(82 4)" text-anchor="middle" font-size="15" font-weight="800" fill="#16284a">${i+1}</text>`}).join('')+'<circle r="18" fill="#16284a"/><circle r="8" fill="#fbe7a1"/>';
-let rot=0;
-$('spin').onclick=()=>{const k=Math.floor(Math.random()*n);rot+=360*5+(360-((k+.5)*360/n))-(rot%360);$('wh').style.transform=`rotate(${rot}deg)`;$('wr').textContent='Đang quay…';
-setTimeout(()=>{$('wr').textContent=`Ô ${k+1}: ${W[k]}`},matchMedia('(prefers-reduced-motion: reduce)').matches?50:4000)};
-const H=[["KHUC HA","Tên tiền sự kiện gây quỹ"],["THIEN NGUYEN","Điều Vươn Hạ làm vì cộng đồng"],["DEADLINE","Tôn chỉ hoạt động của cả đội"],["MINH BACH","Ưu tiên sống còn khi gây quỹ"],["BONG DA","Môn thể thao của giải đấu Mùa 1"],["MUA HE","Mùa trong tên dự án"],["CERTIFICATE","Phần thưởng khi đủ điểm"],["YEU THUONG","Thứ chúng mình muốn trao đi"]];
-let hw,hg,hm;const ML=6;
-const hr=()=>{const done=[...hw].every(c=>c===' '||hg.has(c));$('word').innerHTML=[...hw].map(c=>c===' '?'<span class="sp"></span>':`<span>${hg.has(c)||hm>=ML?c:''}</span>`).join('');
-$('hs').textContent=done?'Chính xác! Giỏi quá!':hm>=ML?`Hết lượt! Đáp án: ${hw}`:`Sai ${hm}/${ML} lượt`;
-$('keys').innerHTML=[..."ABCDEGHIKLMNOPQRSTUVXY"].map(k=>`<button ${hg.has(k)||done||hm>=ML?'disabled':''}>${k}</button>`).join('')};
-const hn=()=>{const p=H[Math.floor(Math.random()*H.length)];hw=p[0];$('hint').textContent='Gợi ý: '+p[1]+' (không dấu)';hg=new Set();hm=0;hr()};
-$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.textContent;hg.add(k);if(!hw.includes(k))hm++;hr()});
-$('hn').onclick=hn;hn();
-const B=["Sinh tháng 6, 7 hoặc 8","Từng đi tình nguyện","Biết chơi đàn","Thích ăn kem","Đá bóng giỏi","Có thú cưng","Thức khuya nhất nhóm","Học chuyên Văn","Thích chụp ảnh","Từng làm MC","Đang dùng ảnh đại diện là mèo","Có anh chị em ruột","Đã đi biển hè này","Thích vẽ","Nói được 2 ngoại ngữ","Mê trà sữa","Dậy trước 6 giờ sáng","Thích làm thiết kế","Biết nấu ăn","Lần đầu làm dự án"];
-let bo=[];
-const bl=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
-const br=()=>{$('bs').textContent=bl.some(l=>l.every(i=>bo[i].on))?'BINGO! Hô to lên mic nào!':''};
-const bn=()=>{bo=B.slice().sort(()=>Math.random()-.5).slice(0,16).map(t=>({t,on:false}));$('bingo').innerHTML=bo.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${c.t}</button>`).join('');br()};
-$('bingo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=bo[+b.dataset.i];c.on=!c.on;b.classList.toggle('on',c.on);b.setAttribute('aria-pressed',c.on);br()});
-$('bn').onclick=bn;bn();
+const GS=[
+{k:'cover',t:'Game time!',s:'4 trò chơi online · khoảng 50 phút',l:['Bật camera, tắt mic khi chưa tới lượt','Đổi tên hiển thị: Tên – Ban (vd: Trân – HR)','Chia 3 đội theo danh sách của Ban Nhân sự','Mỗi trò thắng được cộng điểm cho đội']},
+{n:1,t:'Hiểu Vươn Hạ chưa?',s:'Trắc nghiệm nhanh về dự án',m:[['Thời gian','10 phút'],['Người chơi','Cả phòng'],['Chuẩn bị','8 câu hỏi A/B/C']],l:['MC chiếu từng câu hỏi về dự án, nội quy và cách tính điểm','Mọi người gõ đáp án A, B hoặc C vào khung chat trong 10 giây','Đúng và nhanh nhất +3 điểm, đúng +1 điểm cho đội','Hết 8 câu, đội nhiều điểm nhất thắng']},
+{n:2,t:'Vòng quay thử thách',s:'Phá băng bằng những thử thách vui',m:[['Thời gian','10 phút'],['Người chơi','Gọi ngẫu nhiên'],['Chuẩn bị','Vòng quay tên + thử thách']],l:['MC quay ngẫu nhiên tên một bạn trong phòng','Bạn đó quay tiếp vòng thử thách: hát 1 câu, kể kỷ niệm, khen một thành viên…','Hoàn thành trong 30 giây được +2 điểm cho đội','Muốn “né” thử thách thì cả phòng chọn thử thách thay thế']},
+{n:3,t:'Đoán chữ mùa hạ',s:'Đoán từ khóa của Vươn Hạ qua gợi ý',m:[['Thời gian','10 phút'],['Người chơi','Theo đội'],['Chuẩn bị','6–8 từ khóa + gợi ý']],l:['MC hiện các ô chữ trống và một câu gợi ý','Các đội lần lượt đoán từng chữ cái, sai 6 lần là mất lượt','Đội đoán ra cả từ khóa trước +3 điểm','Từ khóa: Khúc Hạ, Thiện nguyện, Minh bạch, Yêu thương…']},
+{n:4,t:'Bingo làm quen',s:'Tìm người phù hợp với từng ô',m:[['Thời gian','15 phút'],['Người chơi','Cá nhân'],['Chuẩn bị','Thẻ bingo 4×4 gửi vào nhóm']],l:['Mỗi người nhận một thẻ bingo: “từng đi tình nguyện”, “mê trà sữa”…','Vào phòng nhỏ (breakout room), hỏi nhau để tìm người khớp từng ô','Đủ một hàng ngang, dọc hoặc chéo thì bật mic hô “BINGO!”','3 người hô đầu tiên được +3 điểm cho đội']},
+{k:'end',t:'Tổng kết',s:'Cảm ơn mọi người đã cùng chơi!',l:['Ban Nhân sự công bố điểm các đội','Trao danh hiệu: Đội vô địch, Thánh thử thách, Bingo nhanh nhất','Bật camera chụp ảnh màn hình chung','Glad to meet you – hẹn gặp ở Khúc Hạ!']}];
+const stage=$('stage');let gi=0;
+stage.innerHTML=GS.map((g,i)=>g.k?`<article class="sl ${g.k}" aria-label="Slide ${i+1}"><div class="slin"><h3 class="gt">${g.t}</h3><p class="gs">${g.s}</p><ul class="gl">${g.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`:`<article class="sl" aria-label="Slide ${i+1}"><div class="slin two"><div><span class="gn">${g.n}</span><h3 class="gt">${g.t}</h3><p class="gs">${g.s}</p><div class="gm">${g.m.map(m=>`<span><small>${m[0]}</small>${m[1]}</span>`).join('')}</div></div><ol class="gl">${g.l.map(x=>`<li>${x}</li>`).join('')}</ol></div></article>`).join('');
+$('gdots').innerHTML=GS.map((g,i)=>`<button data-i="${i}" aria-label="Tới slide ${i+1}"></button>`).join('');
+const sls=[...stage.children],dts=[...$('gdots').children];
+const go=i=>{gi=Math.max(0,Math.min(GS.length-1,i));stage.scrollTo({left:gi*stage.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});mark()};
+const mark=()=>dts.forEach((d,i)=>d.setAttribute('aria-current',i===gi));
+stage.addEventListener('scroll',()=>{const i=Math.round(stage.scrollLeft/stage.clientWidth);if(i!==gi){gi=i;mark()}},{passive:true});
+$('gprev').onclick=()=>go(gi-1);$('gnext').onclick=()=>go(gi+1);
+$('gdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(gi-1)}});
+$('gfull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('deck').requestFullscreen()}catch(_){$('gfull').textContent='Không hỗ trợ'}};
+document.addEventListener('fullscreenchange',()=>{$('gfull').textContent=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';setTimeout(()=>go(gi),60)});
+mark();
 }</script>
 </body>
 </html>
