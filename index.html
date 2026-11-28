@@ -197,13 +197,57 @@ ol.gl li::before{content:counter(g);font:400 15px/26px "Bungee";width:28px;heigh
 .deck:fullscreen{max-width:none;background:#bfe8dd;display:flex;flex-direction:column;justify-content:center;padding:2vh 3vw}
 .deck:fullscreen .stage{flex:1}.deck:fullscreen .sl{aspect-ratio:auto}
 @media(max-width:760px){.sl{aspect-ratio:auto;min-height:440px}.slin.two{grid-template-columns:minmax(0,1fr)}.cover .gl,.end .gl{grid-template-columns:minmax(0,1fr)}}
+.msbar{margin:6px 0 20px}
+.msgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start;margin-bottom:22px}
+.mscard{border:3px solid var(--navy);box-shadow:7px 7px 0 #249a86;border-radius:30px}
+.mscard h3{margin:0 0 10px}
+.msl{display:block;margin-bottom:6px}
+#msnames{width:100%;font:16px/1.5 "Itim",sans-serif;border:2.5px solid var(--navy);border-radius:16px;padding:10px 14px;background:#fff;color:var(--ink);resize:vertical}
+.rr{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1.5px dashed #e3cfa9}
+.rdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--navy)}
+.rn{flex:1}
+.rr button{width:44px;height:44px;border-radius:12px;border:2.5px solid var(--navy);background:var(--yel);color:var(--navy);font:400 18px "Bungee";cursor:pointer}
+.rr output{width:28px;text-align:center;font-size:18px}
+.note.ok{color:#1d7f6e}.note.no{color:#c2456a}
+#msdeal:disabled{opacity:.45;cursor:not-allowed}
+.mshd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+#mslist{margin:0;padding-left:22px}
+#mslist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-bottom:1.5px dashed #e3cfa9}
+#mslist li.gone .pn{text-decoration:line-through;opacity:.55}
+.pn{flex:1;min-width:110px}
+.rtag{display:inline-block;background:var(--c);color:#fff;border:2px solid var(--navy);border-radius:99px;padding:0 10px;font-size:14px;min-width:84px;text-align:center}
+.msplay{background:#fff8ef}
+.msphase{font:400 clamp(36px,5vw,56px)/1.1 "Lobster",cursive;color:var(--navy);display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.msphase .moon,.msphase .sun{width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);flex:none}
+.moon{background:#16284a;box-shadow:inset -10px -4px 0 #fbe7a1}.sun{background:var(--yel2);box-shadow:0 0 0 6px #fbe7a1}
+.script{font-style:italic;color:var(--soft);margin:4px 0 8px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:16px}
+.st{background:#fff;border:2px solid var(--navy);border-radius:18px;padding:14px 16px}
+.st b{font-size:18px}
+.st small{display:block;color:var(--soft);margin-top:6px}
+.msplay select{width:100%;min-height:44px;font:16px "Itim",sans-serif;border:2.5px solid var(--navy);border-radius:14px;padding:6px 10px;background:#fff;color:var(--ink)}
+.ck{display:flex;gap:8px;align-items:center;margin:4px 0 10px;min-height:44px}.ck input{width:22px;height:22px}
+.seer{margin:8px 0 0;font-weight:700}.seer.no{color:#c2456a}.seer.ok{color:#1d7f6e}
+.ann{background:#fbe7a1;border:2.5px solid var(--navy);border-radius:18px;padding:14px 18px;font-size:19px;margin-bottom:12px}
+.timer{display:flex;gap:10px;align-items:center;margin:6px 0 14px}
+#tm{font:400 44px "Bungee";color:var(--navy);min-width:130px}
+.msalive{margin-top:18px}.msalive h3{margin:0 0 8px}.msalive h3.dead{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#bfe8dd;border:2px solid var(--navy);border-radius:99px;padding:2px 12px}
+.chips span.dd{background:#eee;text-decoration:line-through;opacity:.7}
+.mslog{margin-top:18px}
+.mslog ol{margin:0;padding-left:20px;font-size:15px}
+.winner{font:400 clamp(44px,7vw,80px)/1.1 "Lobster",cursive;color:#fff;-webkit-text-stroke:2px var(--navy);paint-order:stroke fill;text-shadow:5px 5px 0 var(--pink2);margin:6px 0 14px}
+.winner.soi{text-shadow:5px 5px 0 #16284a}
+.reveal{list-style:none;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+body.pub .secret{display:none!important}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav><div class="wrap"><b>Vươn Hạ</b>
-<a href="#gioi-thieu">Giới thiệu</a><a href="#hoat-dong">Hoạt động</a><a href="#core">Core / Ban</a><a href="#noi-quy">Nội quy</a><a href="#tinh-diem">Tính điểm</a><a href="#hoi-dap">Hỏi đáp</a><a href="#game">Game time</a></div></nav>
+<a href="#gioi-thieu">Giới thiệu</a><a href="#hoat-dong">Hoạt động</a><a href="#core">Core / Ban</a><a href="#noi-quy">Nội quy</a><a href="#tinh-diem">Tính điểm</a><a href="#hoi-dap">Hỏi đáp</a><a href="#game">Game time</a><a href="#ma-soi">Ma sói</a></div></nav>
 
 <header class="band hero dots-p"><div class="wrap">
 <svg viewBox="0 0 1100 470" role="img" aria-label="Chữ VƯƠN HẠ trên nền mây hồng, hoa cam và tia sét vàng">
@@ -316,6 +360,34 @@ ol.gl li::before{content:counter(g);font:400 15px/26px "Bungee";width:28px;heigh
 </div>
 </div></section>
 
+<section class="band dots-y pinkh" id="ma-soi"><div class="wrap">
+<h2>Ma sói Vươn Hạ</h2>
+<p class="lede">Cả nhóm chơi qua Google Meet/Zoom, một người làm quản trò dùng trang này. Bật <b>Chế độ chiếu</b> trước khi chia sẻ màn hình để không lộ vai.</p>
+<div class="row msbar"><button class="btn" id="mspub" aria-pressed="false">Bật chế độ chiếu</button><button class="btn ghost" id="msreset">Ván mới</button></div>
+<div class="msgrid">
+<div class="card mscard secret" id="mssetup">
+<h3>1. Người chơi &amp; vai</h3>
+<label class="msl" for="msnames">Tên người chơi (mỗi dòng một người)</label>
+<textarea id="msnames" rows="8"></textarea>
+<p class="note" id="mscount"></p>
+<div id="msroles"></div>
+<p class="note" id="msrolenote"></p>
+<button class="btn" id="msdeal">Chia vai ngẫu nhiên</button>
+</div>
+<div class="card mscard secret" id="mstable" hidden>
+<div class="mshd"><h3>2. Bảng vai (chỉ quản trò)</h3><button class="btn ghost sm" id="mscopyall">Sao chép tất cả</button></div>
+<p class="note">Bấm “Sao chép” rồi dán vào tin nhắn riêng gửi từng người.</p>
+<ol id="mslist"></ol>
+</div>
+</div>
+<div class="card mscard msplay" id="msplay" hidden>
+<div class="msphase" id="msphase"></div>
+<div id="msbody"></div>
+<div class="msalive"><h3>Còn sống <span id="msalivec"></span></h3><div id="msalive" class="chips"></div><h3 class="dead">Đã chết</h3><div id="msdead" class="chips"></div></div>
+<details class="mslog secret"><summary>Nhật ký ván chơi</summary><div><ol id="mslog"></ol></div></details>
+</div>
+</div></section>
+
 <section class="band dots-y"><div class="wrap">
 <h2>Tài liệu buổi Bonding</h2>
 <div class="links">
@@ -396,11 +468,12 @@ $('savedclr').onclick=()=>{saved=[];store();drawSaved()};
 $('savedcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(saved.map((q,i)=>`${i+1}. ${q}`).join('\n'));b.textContent='Đã sao chép!'}catch(_){b.textContent='Không sao chép được'}setTimeout(()=>b.textContent='Sao chép danh sách',1500)};
 drawSaved();
 const GS=[
-{k:'cover',t:'Game time!',s:'4 trò chơi online · khoảng 50 phút',l:['Bật camera, tắt mic khi chưa tới lượt','Đổi tên hiển thị: Tên – Ban (vd: Trân – HR)','Chia 3 đội theo danh sách của Ban Nhân sự','Mỗi trò thắng được cộng điểm cho đội']},
+{k:'cover',t:'Game time!',s:'5 trò chơi online · khoảng 75 phút',l:['Bật camera, tắt mic khi chưa tới lượt','Đổi tên hiển thị: Tên – Ban (vd: Trân – HR)','Chia 3 đội theo danh sách của Ban Nhân sự','Mỗi trò thắng được cộng điểm cho đội']},
 {n:1,t:'Hiểu Vươn Hạ chưa?',s:'Trắc nghiệm nhanh về dự án',m:[['Thời gian','10 phút'],['Người chơi','Cả phòng'],['Chuẩn bị','8 câu hỏi A/B/C']],l:['MC chiếu từng câu hỏi về dự án, nội quy và cách tính điểm','Mọi người gõ đáp án A, B hoặc C vào khung chat trong 10 giây','Đúng và nhanh nhất +3 điểm, đúng +1 điểm cho đội','Hết 8 câu, đội nhiều điểm nhất thắng']},
 {n:2,t:'Vòng quay thử thách',s:'Phá băng bằng những thử thách vui',m:[['Thời gian','10 phút'],['Người chơi','Gọi ngẫu nhiên'],['Chuẩn bị','Vòng quay tên + thử thách']],l:['MC quay ngẫu nhiên tên một bạn trong phòng','Bạn đó quay tiếp vòng thử thách: hát 1 câu, kể kỷ niệm, khen một thành viên…','Hoàn thành trong 30 giây được +2 điểm cho đội','Muốn “né” thử thách thì cả phòng chọn thử thách thay thế']},
 {n:3,t:'Đoán chữ mùa hạ',s:'Đoán từ khóa của Vươn Hạ qua gợi ý',m:[['Thời gian','10 phút'],['Người chơi','Theo đội'],['Chuẩn bị','6–8 từ khóa + gợi ý']],l:['MC hiện các ô chữ trống và một câu gợi ý','Các đội lần lượt đoán từng chữ cái, sai 6 lần là mất lượt','Đội đoán ra cả từ khóa trước +3 điểm','Từ khóa: Khúc Hạ, Thiện nguyện, Minh bạch, Yêu thương…']},
 {n:4,t:'Bingo làm quen',s:'Tìm người phù hợp với từng ô',m:[['Thời gian','15 phút'],['Người chơi','Cá nhân'],['Chuẩn bị','Thẻ bingo 4×4 gửi vào nhóm']],l:['Mỗi người nhận một thẻ bingo: “từng đi tình nguyện”, “mê trà sữa”…','Vào phòng nhỏ (breakout room), hỏi nhau để tìm người khớp từng ô','Đủ một hàng ngang, dọc hoặc chéo thì bật mic hô “BINGO!”','3 người hô đầu tiên được +3 điểm cho đội']},
+{n:5,t:'Ma sói Vươn Hạ',s:'Tìm ra bầy sói trước khi quá muộn',m:[['Thời gian','20–30 phút'],['Người chơi','Cả phòng'],['Chuẩn bị','Quản trò dùng mục Ma sói']],l:['Quản trò chia vai và nhắn riêng vai cho từng người','Ban đêm: mọi người tắt cam, các vai lần lượt nhắn lựa chọn cho quản trò','Ban ngày: bật cam, thảo luận 3 phút rồi vote treo cổ một người','Dân thắng khi hết sói, Sói thắng khi số sói bằng số dân']},
 {k:'end',t:'Tổng kết',s:'Cảm ơn mọi người đã cùng chơi!',l:['Ban Nhân sự công bố điểm các đội','Trao danh hiệu: Đội vô địch, Thánh thử thách, Bingo nhanh nhất','Bật camera chụp ảnh màn hình chung','Glad to meet you – hẹn gặp ở Khúc Hạ!']}];
 const stage=$('stage');let gi=0;
 stage.innerHTML=GS.map((g,i)=>g.k?`<article class="sl ${g.k}" aria-label="Slide ${i+1}"><div class="slin"><h3 class="gt">${g.t}</h3><p class="gs">${g.s}</p><ul class="gl">${g.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`:`<article class="sl" aria-label="Slide ${i+1}"><div class="slin two"><div><span class="gn">${g.n}</span><h3 class="gt">${g.t}</h3><p class="gs">${g.s}</p><div class="gm">${g.m.map(m=>`<span><small>${m[0]}</small>${m[1]}</span>`).join('')}</div></div><ol class="gl">${g.l.map(x=>`<li>${x}</li>`).join('')}</ol></div></article>`).join('');
@@ -415,6 +488,71 @@ $('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefau
 $('gfull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('deck').requestFullscreen()}catch(_){$('gfull').textContent='Không hỗ trợ'}};
 document.addEventListener('fullscreenchange',()=>{$('gfull').textContent=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';setTimeout(()=>go(gi),60)});
 mark();
+
+/* ===== MA SÓI ===== */
+const RL={soi:['Ma sói','#16284a','Mỗi đêm cùng bầy sói chọn 1 người để cắn. Thắng khi số sói bằng số dân còn lại.'],tientri:['Tiên tri','#7a5bd0','Mỗi đêm soi 1 người để biết người đó có phải sói không.'],baove:['Bảo vệ','#249a86','Mỗi đêm bảo vệ 1 người khỏi sói cắn, không được bảo vệ cùng một người 2 đêm liền.'],phuthuy:['Phù thủy','#e07fae','Có 1 bình cứu và 1 bình độc, mỗi bình dùng 1 lần trong cả ván.'],thosan:['Thợ săn','#f2a516','Khi chết được bắn chết theo 1 người.'],dan:['Dân làng','#7aa7e0','Không có chức năng đêm. Ban ngày thảo luận và vote tìm ra sói.']};
+const RO=['soi','tientri','baove','phuthuy','thosan','dan'];
+const DEFN=['Phương Mai','Cát Tường','Yến Phương','Minh Trân','Linh Đan','Thảo Nga','Bích Diệp','Khả Ngân','Quỳnh Anh','Phương Khánh','Thanh Trà','Bảo Linh','Thái An','Hồng Lam','Yến Nhi'];
+let S;const fresh=()=>({phase:'setup',players:[],cnt:null,night:1,guardLast:null,pot:{save:1,kill:1},log:[],pend:[],after:null,last:[],win:null,pub:false});
+try{S=JSON.parse(localStorage.getItem('vh-masoi'))}catch(_){}if(!S||!S.phase)S=fresh();
+const save=()=>{try{localStorage.setItem('vh-masoi',JSON.stringify(S))}catch(_){}};
+const names=()=>[...new Set($('msnames').value.split('\n').map(x=>x.trim()).filter(Boolean))];
+const defCnt=n=>{const c={soi:n<=6?1:n<=11?2:n<=15?3:4,tientri:n>=4?1:0,baove:n>=6?1:0,phuthuy:n>=7?1:0,thosan:n>=9?1:0};c.dan=Math.max(0,n-Object.values(c).reduce((a,b)=>a+b,0));return c};
+$('msnames').value=(S.names||DEFN).join('\n');
+let cnt=S.cnt||defCnt(names().length);
+const drawRoles=()=>{const n=names().length,tot=RO.reduce((a,r)=>a+cnt[r],0);$('mscount').textContent=`${n} người chơi`;
+$('msroles').innerHTML=RO.map(r=>`<div class="rr"><span class="rdot" style="background:${RL[r][1]}"></span><span class="rn">${RL[r][0]}</span><button data-r="${r}" data-d="-1" aria-label="Bớt ${RL[r][0]}">−</button><output>${cnt[r]}</output><button data-r="${r}" data-d="1" aria-label="Thêm ${RL[r][0]}">+</button></div>`).join('');
+const ok=tot===n&&cnt.soi>0&&n>=4;$('msrolenote').textContent=n<4?'Cần ít nhất 4 người chơi.':tot!==n?`Tổng số vai (${tot}) phải bằng số người chơi (${n}).`:cnt.soi<1?'Cần ít nhất 1 Ma sói.':'Số vai đã khớp.';$('msrolenote').className='note '+(ok?'ok':'no');$('msdeal').disabled=!ok};
+$('msnames').addEventListener('input',()=>{cnt=defCnt(names().length);drawRoles()});
+$('msroles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cnt[b.dataset.r]=Math.max(0,cnt[b.dataset.r]+ +b.dataset.d);drawRoles()});
+const L=t=>S.log.push(t);
+const alive=(f=()=>1)=>S.players.filter(p=>p.alive&&f(p));
+const P=n=>S.players.find(p=>p.name===n);
+const has=r=>alive(p=>p.role===r).length>0;
+const opts=(list,sel,blank='— Chọn —')=>`<option value="">${blank}</option>`+list.map(p=>`<option ${p.name===sel?'selected':''}>${esc(p.name)}</option>`).join('');
+$('msdeal').onclick=()=>{const n=names(),roles=RO.flatMap(r=>Array(cnt[r]).fill(r));for(let i=roles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roles[i],roles[j]]=[roles[j],roles[i]]}
+const pub=S.pub;S=fresh();S.pub=pub;S.names=n;S.cnt={...cnt};S.players=n.map((x,i)=>({name:x,role:roles[i],alive:true,show:false}));S.phase='night';L(`Chia vai cho ${n.length} người: `+RO.filter(r=>cnt[r]).map(r=>`${cnt[r]} ${RL[r][0]}`).join(', '));save();draw()};
+const dm=p=>`${p.name} ơi, vai của bạn trong Ma sói Vươn Hạ là: ${RL[p.role][0].toUpperCase()}. ${RL[p.role][2]} Nhớ giữ bí mật nhé!`+(p.role==='soi'?' Đồng bọn của bạn: '+(S.players.filter(q=>q.role==='soi'&&q!==p).map(q=>q.name).join(', ')||'không có')+'.':'');
+const copy=async(t,b,lbl)=>{try{await navigator.clipboard.writeText(t);b.textContent='Đã sao chép!'}catch(_){b.textContent='Không sao chép được'}setTimeout(()=>b.textContent=lbl,1400)};
+$('mslist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=S.players[+b.dataset.i];if(b.dataset.a==='eye'){p.show=!p.show;save();drawTable()}else copy(dm(p),b,'Sao chép')});
+$('mscopyall').onclick=e=>copy(S.players.map(dm).join('\n\n'),e.target,'Sao chép tất cả');
+const drawTable=()=>{$('mslist').innerHTML=S.players.map((p,i)=>`<li class="${p.alive?'':'gone'}"><span class="pn">${esc(p.name)}</span><span class="rtag" style="--c:${p.show?RL[p.role][1]:'#9aa3b5'}">${p.show?RL[p.role][0]:'••••••'}</span><button class="btn ghost sm" data-a="eye" data-i="${i}">${p.show?'Ẩn':'Xem'}</button><button class="btn ghost sm" data-i="${i}">Sao chép</button></li>`).join('')};
+const win=()=>{const w=alive(p=>p.role==='soi').length,o=alive(p=>p.role!=='soi').length;if(!w)return'dan';if(w>=o)return'soi';return null};
+const kill=(n,why)=>{const p=P(n);if(!p||!p.alive)return;p.alive=false;S.last.push(n);L(`${n} (${RL[p.role][0]}) chết – ${why}.`);if(p.role==='thosan')S.pend.push(n)};
+const next=()=>{if(S.pend.length){S.phase='hunter';return}const w=win();if(w){S.win=w;S.phase='end';L(w==='soi'?'Ma sói thắng!':'Dân làng thắng!');return}if(S.after==='day'){S.phase='day'}else{S.night++;S.phase='night';S.last=[]}};
+const nightHTML=()=>{const A=alive(),bit=S.nw||'';let h=`<p class="script">Lời dẫn: “Trời tối rồi, cả làng đi ngủ. Mọi người tắt camera và mic.”</p><div class="steps">`;
+if(has('baove'))h+=`<div class="st"><b>Bảo vệ thức dậy</b><p class="script">“Bảo vệ ơi, đêm nay bạn muốn bảo vệ ai?”</p><select id="ng">${opts(A.filter(p=>p.name!==S.guardLast),S.ng)}</select>${S.guardLast?`<small>Đêm trước đã bảo vệ ${esc(S.guardLast)}, không chọn lại được.</small>`:''}</div>`;
+h+=`<div class="st"><b>Ma sói thức dậy</b><p class="script">“Bầy sói ơi, đêm nay các bạn muốn cắn ai?” (sói nhắn riêng cho quản trò)</p><select id="nw">${opts(A.filter(p=>p.role!=='soi'),S.nw)}</select></div>`;
+if(has('tientri')){const t=S.ns?P(S.ns):null;h+=`<div class="st"><b>Tiên tri thức dậy</b><p class="script">“Tiên tri ơi, bạn muốn soi ai?”</p><select id="ns">${opts(A.filter(p=>p.role!=='tientri'),S.ns)}</select>${t?`<p class="seer ${t.role==='soi'?'no':'ok'}">${esc(t.name)} ${t.role==='soi'?'LÀ SÓI':'không phải sói'} – nhắn riêng kết quả cho Tiên tri.</p>`:''}</div>`}
+if(has('phuthuy'))h+=`<div class="st"><b>Phù thủy thức dậy</b><p class="script">“Phù thủy ơi, đêm nay ${bit?esc(bit):'…'} bị cắn. Bạn có muốn cứu không? Có muốn dùng bình độc không?”</p><label class="ck"><input type="checkbox" id="nsv" ${S.nsv?'checked':''} ${!S.pot.save||!bit?'disabled':''}> Dùng bình cứu cho ${bit?esc(bit):'người bị cắn'} ${S.pot.save?'':'(đã dùng)'}</label><select id="nk" ${S.pot.kill?'':'disabled'}>${opts(A,S.nk,S.pot.kill?'— Không dùng bình độc —':'Bình độc đã dùng')}</select></div>`;
+return h+`</div><button class="btn" id="nend">Trời sáng</button>`};
+const dayHTML=()=>`<div class="ann">${S.last.length?'Đêm qua: <b>'+S.last.map(esc).join(', ')+'</b> đã chết.':'Đêm qua <b>không ai chết</b>.'}</div><p class="script">Lời dẫn: “Trời sáng rồi! Cả làng thảo luận và vote xem ai là sói.”</p>
+<div class="timer"><span id="tm">3:00</span><button class="btn ghost sm" id="tgo">Bắt đầu</button><button class="btn ghost sm" id="trs">Đặt lại</button></div>
+<div class="st"><b>Kết quả vote</b><select id="dv">${opts(alive(),'','— Chọn người bị treo cổ —')}</select><div class="row" style="margin-top:10px"><button class="btn" id="dhang">Treo cổ</button><button class="btn ghost" id="dskip">Không treo ai</button></div></div>`;
+const hunterHTML=()=>`<div class="ann">Thợ săn <b>${esc(S.pend[0])}</b> đã chết và được bắn theo 1 người.</div><select id="hs">${opts(alive(),'','— Chọn người bị bắn —')}</select><div class="row" style="margin-top:10px"><button class="btn" id="hshoot">Bắn</button><button class="btn ghost" id="hpass">Không bắn</button></div>`;
+const endHTML=()=>`<div class="winner ${S.win}">${S.win==='soi'?'Ma sói thắng!':'Dân làng thắng!'}</div><ul class="reveal">${S.players.map(p=>`<li><span class="rtag" style="--c:${RL[p.role][1]}">${RL[p.role][0]}</span> ${esc(p.name)}${p.alive?'':' <small>(đã chết)</small>'}</li>`).join('')}</ul><button class="btn" id="again">Chơi lại với danh sách này</button>`;
+let tLeft=180,tId=null;const tDraw=()=>{const e=$('tm');if(e)e.textContent=`${Math.floor(tLeft/60)}:${String(tLeft%60).padStart(2,'0')}`};
+const draw=()=>{document.body.classList.toggle('pub',!!S.pub);$('mspub').textContent=S.pub?'Tắt chế độ chiếu':'Bật chế độ chiếu';$('mspub').setAttribute('aria-pressed',!!S.pub);
+const play=S.phase!=='setup';$('mstable').hidden=!play;$('msplay').hidden=!play;if(!play){drawRoles();return}
+drawTable();drawRoles();
+const ph={night:`Đêm ${S.night}`,day:`Ngày ${S.night}`,hunter:'Thợ săn',end:'Kết thúc'}[S.phase];$('msphase').innerHTML=`<span class="${S.phase==='night'?'moon':'sun'}"></span>${ph}`;
+$('msbody').innerHTML=S.phase==='night'?(S.pub?'<p class="ann">Cả làng đi ngủ… Quản trò đang gọi các vai thức dậy.</p>':nightHTML()):S.phase==='day'?dayHTML():S.phase==='hunter'?hunterHTML():endHTML();
+const A=alive(),D=S.players.filter(p=>!p.alive);$('msalivec').textContent=`(${A.length})`;$('msalive').innerHTML=A.map(p=>`<span>${esc(p.name)}</span>`).join('');$('msdead').innerHTML=D.length?D.map(p=>`<span class="dd">${esc(p.name)}</span>`).join(''):'<small>Chưa có ai</small>';
+$('mslog').innerHTML=S.log.map(x=>`<li>${esc(x)}</li>`).join('');tDraw()};
+$('msbody').addEventListener('change',e=>{const id=e.target.id;if(['ng','nw','ns','nk'].includes(id)){S[id]=e.target.value;save();draw()}if(id==='nsv'){S.nsv=e.target.checked;save()}});
+$('msbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='nend'){if(!S.nw){b.textContent='Sói chưa chọn người cắn';setTimeout(()=>b.textContent='Trời sáng',1500);return}
+S.last=[];const saved=(S.ng&&S.ng===S.nw)||(S.nsv&&S.pot.save);if(S.nsv&&S.pot.save){S.pot.save=0;L(`Phù thủy dùng bình cứu cho ${S.nw}.`)}if(S.ng)L(`Bảo vệ bảo vệ ${S.ng}.`);if(S.ns)L(`Tiên tri soi ${S.ns}.`);
+if(saved)L(`${S.nw} bị sói cắn nhưng được cứu.`);else kill(S.nw,'bị sói cắn');if(S.nk&&S.pot.kill){S.pot.kill=0;kill(S.nk,'trúng bình độc của Phù thủy')}
+S.guardLast=S.ng||null;['ng','nw','ns','nk','nsv'].forEach(k=>delete S[k]);S.after='day';tLeft=180;next();save();draw()}
+if(b.id==='dhang'||b.id==='dskip'){const v=$('dv').value;if(b.id==='dhang'&&!v)return;S.last=[];if(b.id==='dhang')kill(v,'bị cả làng treo cổ');else L(`Ngày ${S.night}: không treo cổ ai.`);clearInterval(tId);tId=null;S.after='night';next();save();draw()}
+if(b.id==='hshoot'||b.id==='hpass'){const v=$('hs').value,h=S.pend.shift();if(b.id==='hshoot'&&v)kill(v,`bị Thợ săn ${h} bắn`);else L(`Thợ săn ${h} không bắn ai.`);next();save();draw()}
+if(b.id==='tgo'){if(tId){clearInterval(tId);tId=null;b.textContent='Tiếp tục'}else{tId=setInterval(()=>{tLeft=Math.max(0,tLeft-1);tDraw();if(!tLeft){clearInterval(tId);tId=null}},1000);b.textContent='Tạm dừng'}}
+if(b.id==='trs'){clearInterval(tId);tId=null;tLeft=180;tDraw();$('tgo').textContent='Bắt đầu'}
+if(b.id==='again')$('msdeal').click()});
+$('mspub').onclick=()=>{S.pub=!S.pub;save();draw()};
+$('msreset').onclick=()=>{const n=$('msnames').value;S=fresh();save();$('msnames').value=n;cnt=defCnt(names().length);clearInterval(tId);tId=null;draw()};
+draw();
 }</script>
 </body>
 </html>
