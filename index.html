@@ -125,7 +125,7 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 .tn{font:400 clamp(34px,4.6vw,52px)/1.1 "Lobster",cursive;color:var(--yel);-webkit-text-stroke:2px var(--yel2);paint-order:stroke fill;text-shadow:3px 3px 0 var(--yel2);margin:0 0 6px}
 .bt{display:inline-block;color:#fff;border:2.5px solid var(--navy);border-radius:99px;padding:2px 16px;font-size:15px;margin-bottom:8px}
 .bans{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
-.mems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);align-items:end;margin-top:8px}
+.mems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);align-items:start;margin-top:8px}
 .bdh{max-width:860px;margin-inline:auto}
 .mem{margin:0}
 .ph{position:relative;aspect-ratio:1;border-radius:34%;background:#fde9f1;border:3px solid var(--navy);box-shadow:0 0 0 7px #f7c9dc,0 0 0 10px var(--navy),5px 7px 0 10px #e98fb8;overflow:hidden;margin:14px 14px 18px}
@@ -266,13 +266,13 @@ $('path').innerHTML=ev.map((e,i)=>`<div class="step"><div class="dot">${i+1}</di
 /* ====== SỬA TÊN THÀNH VIÊN Ở ĐÂY ======
    Ảnh: bỏ vào thư mục images/ với đúng tên file ghi bên phải (vd: images/hr-1.jpg).
    Chưa có ảnh thì trang tự hiện khung trống. */
-const BDH=[["Tên Co-founder","Co-founder","images/cofounder-1.jpg"],["Tên Founder","Founder","images/founder.jpg"],["Tên Co-founder","Co-founder","images/cofounder-2.jpg"]];
+const BDH=[["Nguyễn Thị Cát Tường","Co-founder","images/cofounder-1.jpg"],["Nguyễn Ngọc Phương Mai","Founder","images/founder.jpg"],["Hà Đỗ Yến Phương","Co-founder","images/cofounder-2.jpg"]];
 const BANS=[
-["HR","Ban Nhân sự","#e9785b",[["Tên thành viên","Trưởng ban","images/hr-1.jpg"],["Tên thành viên","Phó ban","images/hr-2.jpg"],["Tên thành viên","Phó ban","images/hr-3.jpg"]]],
-["PR","Ban Truyền thông","#249a86",[["Tên thành viên","Trưởng ban","images/pr-1.jpg"],["Tên thành viên","Phó ban","images/pr-2.jpg"],["Tên thành viên","Phó ban","images/pr-3.jpg"]]],
-["EV","Ban Sự kiện","#7aa7e0",[["Tên thành viên","Trưởng ban","images/ev-1.jpg"],["Tên thành viên","Phó ban","images/ev-2.jpg"],["Tên thành viên","Phó ban","images/ev-3.jpg"]]],
-["ER","Ban Đối ngoại","#b07ac9",[["Tên thành viên","Trưởng ban","images/er-1.jpg"],["Tên thành viên","Phó ban","images/er-2.jpg"],["Tên thành viên","Phó ban","images/er-3.jpg"]]],
-["DES","Ban Thiết kế","#f2a516",[["Tên thành viên","Trưởng ban","images/des-1.jpg"],["Tên thành viên","Phó ban","images/des-2.jpg"],["Tên thành viên","Phó ban","images/des-3.jpg"]]]];
+["HR","Ban Nhân sự","#e9785b",[["Triệu Huỳnh Minh Trân","Trưởng ban","images/hr-1.jpg"],["Bùi Linh Đan","Phó ban","images/hr-2.jpg"],["Hoàng Thảo Nga","Phó ban","images/hr-3.jpg"]]],
+["PR","Ban Truyền thông","#249a86",[["Bùi Bích Diệp","Trưởng ban","images/pr-1.jpg"],["Khả Ngân","Phó ban","images/pr-2.jpg"],["Nguyễn Đặng Quỳnh Anh","Phó ban","images/pr-3.jpg"]]],
+["EV","Ban Sự kiện","#7aa7e0",[["Đang cập nhật","Trưởng ban","images/ev-1.jpg"],["Thanh Trà","Phó ban","images/ev-2.jpg"],["Đoàn Thị Phương Khánh","Phó ban","images/ev-3.jpg"]]],
+["ER","Ban Đối ngoại","#b07ac9",[["Đang cập nhật","Trưởng ban","images/er-1.jpg"],["Trần Thái An","Phó ban","images/er-2.jpg"],["Đang cập nhật","Phó ban","images/er-3.jpg"]]],
+["DES","Ban Thiết kế","#f2a516",[["Đang cập nhật","Trưởng ban","images/des-1.jpg"],["Phạm Hồng Lam","Phó ban","images/des-2.jpg"],["Đang cập nhật","Phó ban","images/des-3.jpg"]]]];
 /* ====================================== */
 const sil='<svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="#e98fb8"/><path d="M18 92c2-20 16-30 32-30s30 10 32 30z" fill="#e98fb8"/></svg>';
 const mem=(m,cls='')=>`<figure class="mem ${cls}"><div class="ph">${sil}<img src="${m[2]}" alt="${m[0]}" onerror="this.remove()"></div><figcaption><b>${m[0]}</b><span class="role">${m[1]}</span></figcaption></figure>`;
