@@ -248,6 +248,8 @@ body.pub .secret{display:none!important}
 #mscount{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .winner.love{text-shadow:5px 5px 0 #e9785b}.winner.satnhan{text-shadow:5px 5px 0 #b23a48}.winner.chandoi{text-shadow:5px 5px 0 #9a9a9a}
 #msnames{min-height:220px}
+.mems.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:66%;margin-inline:auto}
+@media(max-width:600px){.mems.two{max-width:none}}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -421,14 +423,14 @@ const BDH=[["Nguyễn Thị Cát Tường","Co-founder","images/cofounder-1.jpg"
 const BANS=[
 ["HR","Ban Nhân sự","#e9785b",[["Triệu Huỳnh Minh Trân","Trưởng ban","images/hr-1.jpg"],["Bùi Linh Đan","Phó ban","images/hr-2.jpg"],["Hoàng Thảo Nga","Phó ban","images/hr-3.jpg"]]],
 ["PR","Ban Truyền thông","#249a86",[["Bùi Bích Diệp","Trưởng ban","images/pr-1.jpg"],["Khả Ngân","Phó ban","images/pr-2.jpg"],["Nguyễn Đặng Quỳnh Anh","Phó ban","images/pr-3.jpg"]]],
-["EV","Ban Sự kiện","#7aa7e0",[["Đoàn Thị Phương Khánh","Trưởng ban","images/ev-3.jpg"],["Thanh Trà","Phó ban","images/ev-2.jpg"],["Đang cập nhật","Phó ban","images/ev-1.jpg"]]],
-["ER","Ban Đối ngoại","#b07ac9",[["Phan Vi Bảo Linh","Trưởng ban","images/er-1.jpg"],["Trần Thái An","Phó ban","images/er-2.jpg"],["Đang cập nhật","Phó ban","images/er-3.jpg"]]],
+["EV","Ban Sự kiện","#7aa7e0",[["Đoàn Thị Phương Khánh","Trưởng ban","images/ev-3.jpg"],["Thanh Trà","Phó ban","images/ev-2.jpg"]]],
+["ER","Ban Đối ngoại","#b07ac9",[["Phan Vi Bảo Linh","Trưởng ban","images/er-1.jpg"],["Trần Thái An","Phó ban","images/er-2.jpg"]]],
 ["DES","Ban Thiết kế","#f2a516",[["Nguyễn Ngọc Phương Mai","Trưởng ban","images/des-1.jpg"],["Phạm Hồng Lam","Phó ban","images/des-2.jpg"],["Võ Nguyễn Yến Nhi","Phó ban","images/des-3.jpg"]]]];
 /* ====================================== */
 const sil='<svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" fill="#e98fb8"/><path d="M18 92c2-20 16-30 32-30s30 10 32 30z" fill="#e98fb8"/></svg>';
 const mem=(m,cls='')=>`<figure class="mem ${cls}"><div class="ph">${sil}<img src="${m[2]}" alt="${m[0]}" onerror="this.remove()"></div><figcaption><b>${m[0]}</b><span class="role">${m[1]}</span></figcaption></figure>`;
 $('bdh').innerHTML=BDH.map((m,i)=>mem(m,i===1?'lead':'')).join('');
-$('bans').innerHTML=BANS.map(b=>`<div class="bancard"><h3 class="tn">Team ${b[0]}</h3><span class="bt" style="background:${b[2]}">${b[1]}</span><div class="mems">${[b[3][1],b[3][0],b[3][2]].map((m,i)=>mem(m,i===1?'lead':'')).join('')}</div></div>`).join('');
+$('bans').innerHTML=BANS.map(b=>`<div class="bancard"><h3 class="tn">Team ${b[0]}</h3><span class="bt" style="background:${b[2]}">${b[1]}</span><div class="mems${b[3].length===2?' two':''}">${(b[3].length===3?[b[3][1],b[3][0],b[3][2]]:b[3]).map(m=>mem(m,m[1]==='Trưởng ban'?'lead':'')).join('')}</div></div>`).join('');
 const KB=[
 ["Mình bận thi, có được tạm nghỉ không?","Được. Gửi đơn hoặc tin nhắn xin tạm ngừng hoạt động (on-leave) cho Trưởng ban trước ít nhất 3 ngày.","thi cu on leave tam nghi tam ngung nghi phep ban hoc ky thi nghi mot thoi gian",1],
 ["Sợ không kịp deadline thì làm sao?","Báo Trưởng ban trước deadline ít nhất 12 giờ (trừ trường hợp bất khả kháng), nêu lý do và thời gian cam kết nộp lại. Các lý do như “quên”, “bận học” mà không báo trước, “không thấy tin nhắn” sẽ không được chấp nhận.","deadline tre han gia han khong kip nop muon om benh suc khoe xin them thoi gian",1],
