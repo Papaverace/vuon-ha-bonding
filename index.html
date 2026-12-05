@@ -126,7 +126,8 @@ footer .bye{font:400 clamp(38px,6vw,64px)/1.1 "Lobster",cursive;color:#fff;-webk
 .bt{display:inline-block;color:#fff;border:2.5px solid var(--navy);border-radius:99px;padding:2px 16px;font-size:15px;margin-bottom:8px}
 .bans{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
 .mems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);align-items:start;margin-top:8px}
-.bdh{max-width:860px;margin-inline:auto}
+.bdh{max-width:1080px;margin-inline:auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.bdh{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mem{margin:0}
 .ph{position:relative;aspect-ratio:1;border-radius:34%;background:#fde9f1;border:3px solid var(--navy);box-shadow:0 0 0 7px #f7c9dc,0 0 0 10px var(--navy),5px 7px 0 10px #e98fb8;overflow:hidden;margin:14px 14px 18px}
 .lead .ph{box-shadow:0 0 0 9px var(--yel),0 0 0 12px var(--navy),6px 8px 0 12px var(--yel2)}
@@ -416,7 +417,7 @@ $('path').innerHTML=ev.map((e,i)=>`<div class="step"><div class="dot">${i+1}</di
 /* ====== SỬA TÊN THÀNH VIÊN Ở ĐÂY ======
    Ảnh: bỏ vào thư mục images/ với đúng tên file ghi bên phải (vd: images/hr-1.jpg).
    Chưa có ảnh thì trang tự hiện khung trống. */
-const BDH=[["Nguyễn Thị Cát Tường","Co-founder","images/cofounder-1.jpg"],["Nguyễn Ngọc Phương Mai","Founder","images/founder.jpg"],["Hà Đỗ Yến Phương","Co-founder","images/cofounder-2.jpg"]];
+const BDH=[["Nguyễn Thị Cát Tường","Co-founder","images/cofounder-1.jpg"],["Nguyễn Ngọc Phương Mai","Founder","images/founder.jpg"],["Hà Đỗ Yến Phương","Co-founder","images/cofounder-2.jpg"],["Đang cập nhật","Cố vấn vận hành","images/covan.jpg"]];
 const BANS=[
 ["HR","Ban Nhân sự","#e9785b",[["Triệu Huỳnh Minh Trân","Trưởng ban","images/hr-1.jpg"],["Bùi Linh Đan","Phó ban","images/hr-2.jpg"],["Hoàng Thảo Nga","Phó ban","images/hr-3.jpg"]]],
 ["PR","Ban Truyền thông","#249a86",[["Bùi Bích Diệp","Trưởng ban","images/pr-1.jpg"],["Khả Ngân","Phó ban","images/pr-2.jpg"],["Nguyễn Đặng Quỳnh Anh","Phó ban","images/pr-3.jpg"]]],
