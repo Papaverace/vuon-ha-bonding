@@ -110,7 +110,7 @@ body.pub .secret{display:none!important}
 </style>
 </head>
 <body>
-<header><b>Ma sói Vươn Hạ</b><span class="net" id="net"><i></i><span id="nettxt">Chưa kết nối</span></span><a href="index.html#ma-soi">Về trang chính</a></header>
+<header><b>Ma sói Vươn Hạ</b><small style="opacity:.6;font-size:12px" title="Mọi người nên dùng cùng phiên bản">bản 3</small><span class="net" id="net"><i></i><span id="nettxt">Chưa kết nối</span></span><a href="index.html#ma-soi">Về trang chính</a></header>
 <main id="app"></main>
 <script src="mqtt.min.js"></script>
 <script>window.mqtt||document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
@@ -153,12 +153,13 @@ const WN={dan:'Dân làng thắng!',soi:'Ma sói thắng!',love:'Cặp đôi th�
    Mọi tin nhắn đi qua máy chủ MQTT công cộng bằng WebSocket bảo mật (wss).
    Mỗi máy kết nối cùng lúc tới nhiều máy chủ; máy chủ nào vào được thì dùng máy chủ đó,
    nên vẫn chơi được trên 4G, wifi trường học hay mạng có tường lửa. */
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=[['wss://demo.tbmq.io:443/mqtt',{username:'demo'}],['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://broker.connectmq.com:8084/mqtt'],['wss://test.mosquitto.org:8081/mqtt']];
+const VER='3';
 const TOP=c=>'vuonha-masoi/v2/'+c;
 const rid=n=>{const A='abcdefghijkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=A[x%A.length];return s};
 const Mesh=(onConn)=>{const cs=[];let up=0;const subs=[];const handlers=[];
  const count=()=>cs.filter(c=>c.connected).length;
- BROKERS.forEach(u=>{let c;try{c=mqtt.connect(u,{clientId:'vh_'+rid(12),clean:true,keepalive:30,reconnectPeriod:2500,connectTimeout:9000,protocolVersion:4})}catch(_){return}
+ BROKERS.forEach(([u,o])=>{let c;try{c=mqtt.connect(u,Object.assign({clientId:'vh_'+rid(12),clean:true,keepalive:30,reconnectPeriod:3000,connectTimeout:10000,protocolVersion:4},o||{}))}catch(_){return}
   cs.push(c);
   c.on('connect',()=>{subs.forEach(t=>c.subscribe(t,{qos:0}));onConn(count())});
   c.on('close',()=>onConn(count()));c.on('offline',()=>onConn(count()));c.on('error',()=>{});
@@ -171,7 +172,7 @@ host(code,onMsg,onLeave,onReady){
  if(LOCAL){const bc=new BroadcastChannel(PFX+code);bc.onmessage=e=>{const m=e.data;if(m.to==='host')onMsg(m.from,m.d)};this.send=(k,d)=>bc.postMessage({to:k,d});onReady();return}
  if(!window.mqtt){setNet('off','Không tải được thư viện kết nối – tải lại trang');return}
  const T=TOP(code),seen=new Set(),last={};let ready=false;
- const M=Mesh(n=>{if(n){setNet('on',`Phòng đang mở · ${n}/${BROKERS.length} máy chủ`);if(!ready){ready=true;onReady()}}else setNet('off','Mất kết nối mạng, đang nối lại…')});
+ const M=Mesh(n=>{if(n){setNet('on',`Phòng đang mở · ${n}/${BROKERS.length} máy chủ`);M.pub(T+'/hb',{t:'hb',at:Date.now()});if(!ready){ready=true;onReady()}}else setNet('off','Mất kết nối mạng, đang nối lại…')});
  M.sub(T+'/h');
  M.on((t,m)=>{if(t!==T+'/h'||!m||!m.from||!m.d)return;if(m.id){if(seen.has(m.id))return;seen.add(m.id);if(seen.size>800)seen.delete(seen.values().next().value)}
   last[m.from]=Date.now();onMsg(m.from,m.d)});
@@ -184,7 +185,7 @@ client(code,onMsg,onStatus){
  if(!window.mqtt){onStatus('error','lib');return}
  const T=TOP(code);let key=ls.get('vh-ms-key-'+code);if(!key){key=rid(16);ls.set('vh-ms-key-'+code,key)}
  let lastSeq=-1,hostAt=0,wasOpen=false;
- const M=Mesh(n=>{if(n&&!wasOpen){wasOpen=true;this.onStatus('open')}else if(n)this.onStatus('re');else{wasOpen=false;this.onStatus('closed')}});
+ const M=Mesh(n=>{this.n=n;if(n&&!wasOpen){wasOpen=true;this.onStatus('open')}else if(n)this.onStatus('re');else{wasOpen=false;this.onStatus('closed')}});
  M.sub(T+'/c/'+key);M.sub(T+'/hb');
  M.on((t,d)=>{if(t===T+'/hb'){hostAt=Date.now();return}if(t!==T+'/c/'+key||!d)return;hostAt=Date.now();
   if(d.t==='v'&&d.v){if(typeof d.v.seq==='number'&&d.v.seq<=lastSeq&&d.v.seq>lastSeq-1000)return;lastSeq=d.v.seq}this.onMsg(d)});
@@ -231,11 +232,12 @@ const saveH=()=>ls.set('vh-ms-host',H);
 const sendView=p=>{if(!p.key)return;H.seq=(H.seq||0)+1;const v=viewFor(p);v.seq=H.seq;Net.send(p.key,{t:'v',v})};
 const sync=()=>{saveH();renderHost();H.players.forEach(sendView)};
 const onMsg=(key,d)=>{if(!d||!d.t)return;
+ {const q=HK(key);if(q)q.seen=Date.now()}
  if(d.t==='ping'){const p=HK(key);if(p&&!p.online){p.online=true;sync()}return}
  if(d.t==='join'){const name=String(d.name||'').trim().slice(0,24);if(!name){Net.send(key,{t:'err',m:'Bạn chưa nhập tên.'});return}
   let p=HP(name);
-  if(p){if(p.online&&p.key!==key&&H.phase==='lobby'){Net.send(key,{t:'err',m:'Tên này đã có người dùng, hãy chọn tên khác.'});return}if(p.key===key&&p.online){sendView(p);return}p.key=key;p.online=true}
-  else{if(H.phase!=='lobby'){Net.send(key,{t:'err',m:'Ván đã bắt đầu. Chờ ván sau nhé!'});return}if(H.players.length>=40){Net.send(key,{t:'err',m:'Phòng đã đủ 40 người.'});return}
+  if(p){if(p.online&&p.key!==key&&H.phase==='lobby'&&Date.now()-(p.seen||0)<25000){Net.send(key,{t:'err',m:'Tên này đã có người dùng, hãy chọn tên khác (ví dụ thêm họ hoặc số).'});return}p.seen=Date.now();if(p.key===key&&p.online){sendView(p);return}p.key=key;p.online=true}
+  else{if(H.phase!=='lobby'){Net.send(key,{t:'err',m:'Ván đã bắt đầu nên chưa vào được. Nhờ quản trò bấm "Chơi ván mới, giữ người chơi" rồi vào lại. Nếu bạn đã vào ván trước đó, hãy nhập đúng tên cũ.'});return}if(H.players.length>=40){Net.send(key,{t:'err',m:'Phòng đã đủ 40 người.'});return}
    H.players.push({name,key,online:true,alive:true});H.cnt=null}
   sync();return}
  const p=HK(key);if(!p)return;
@@ -415,7 +417,7 @@ const connect=(code,name)=>{me={code,name};V=null;app.innerHTML=`<div class="car
  const join=()=>Net.send({t:'join',name});
  const startJoin=()=>{clearInterval(joinT);join();let n=0;joinT=setInterval(()=>{if(V&&V.me&&V.me.name===name){clearInterval(joinT);return}n++;join();const w=$('cwait');if(w)w.textContent=n>2?'Chưa thấy phòng. Kiểm tra quản trò đã mở phòng và mã phòng đúng chưa – trang vẫn đang tự thử lại…':'Đã kết nối, đang chờ quản trò…'},4000)};
  Net.client(code,d=>{if(d.t==='v'){onView(d.v);setNet('on','Đã vào phòng')}if(d.t==='err'){clearInterval(joinT);ls.del('vh-ms-me');V=null;joinScreen(code,d.m)}},
-  (st,info)=>{if(st==='open'){setNet('on','Đã kết nối – đang vào phòng…');startJoin()}else if(st==='re'){}else if(st==='closed')setNet('off','Mất mạng, đang nối lại…');else setNet('off',info==='lib'?'Không tải được thư viện kết nối – tải lại trang':'Lỗi kết nối')});
+  (st,info)=>{if(st==='open'){setNet('on',`Đã kết nối ${Net.n||1} máy chủ – đang vào phòng…`);startJoin()}else if(st==='re'){}else if(st==='closed')setNet('off','Mất mạng, đang nối lại…');else setNet('off',info==='lib'?'Không tải được thư viện kết nối – tải lại trang':'Lỗi kết nối')});
  clearInterval(hostT);hostT=setInterval(()=>{if(!Net.hostAlive||!V)return;if(!Net.hostAlive()){setNet('off','Mất liên lạc với quản trò – đang chờ…');join()}else if($('nettxt').textContent.startsWith('Mất liên lạc'))setNet('on','Đã vào phòng')},6000)};
 setInterval(ptick,500);
 
