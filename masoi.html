@@ -112,7 +112,8 @@ body.pub .secret{display:none!important}
 <body>
 <header><b>Ma sói Vươn Hạ</b><span class="net" id="net"><i></i><span id="nettxt">Chưa kết nối</span></span><a href="index.html#ma-soi">Về trang chính</a></header>
 <main id="app"></main>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="mqtt.min.js"></script>
+<script>window.mqtt||document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
 <script>{
 /* ---------- tiện ích ---------- */
 const $=s=>document.getElementById(s);
@@ -148,25 +149,48 @@ c.dan=Math.max(0,n-RO.reduce((a,r)=>a+(r==='dan'?0:c[r]),0));return c};
 const STEP={cupid:['Cupid','cupid'],baove:['Bảo vệ','baove'],soi:['Bầy sói','soi'],satnhan:['Sát nhân','satnhan'],tientri:['Tiên tri','tientri'],phuthuy:['Phù thủy','phuthuy']};
 const WN={dan:'Dân làng thắng!',soi:'Ma sói thắng!',love:'Cặp đôi thắng!',satnhan:'Sát nhân thắng!',chandoi:'Kẻ chán đời thắng!',none:'Không ai sống sót!'};
 
-/* ---------- mạng ---------- */
+/* ---------- mạng ----------
+   Mọi tin nhắn đi qua máy chủ MQTT công cộng bằng WebSocket bảo mật (wss).
+   Mỗi máy kết nối cùng lúc tới nhiều máy chủ; máy chủ nào vào được thì dùng máy chủ đó,
+   nên vẫn chơi được trên 4G, wifi trường học hay mạng có tường lửa. */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const TOP=c=>'vuonha-masoi/v2/'+c;
+const rid=n=>{const A='abcdefghijkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=A[x%A.length];return s};
+const Mesh=(onConn)=>{const cs=[];let up=0;const subs=[];const handlers=[];
+ const count=()=>cs.filter(c=>c.connected).length;
+ BROKERS.forEach(u=>{let c;try{c=mqtt.connect(u,{clientId:'vh_'+rid(12),clean:true,keepalive:30,reconnectPeriod:2500,connectTimeout:9000,protocolVersion:4})}catch(_){return}
+  cs.push(c);
+  c.on('connect',()=>{subs.forEach(t=>c.subscribe(t,{qos:0}));onConn(count())});
+  c.on('close',()=>onConn(count()));c.on('offline',()=>onConn(count()));c.on('error',()=>{});
+  c.on('message',(t,p)=>{let d;try{d=JSON.parse(new TextDecoder().decode(p))}catch(_){return}handlers.forEach(h=>h(t,d))})});
+ return{sub(t){subs.push(t);cs.forEach(c=>{if(c.connected)c.subscribe(t,{qos:0})})},
+  pub(t,d){const s=JSON.stringify(d);cs.forEach(c=>{if(c.connected)try{c.publish(t,s,{qos:0})}catch(_){}})},
+  on(h){handlers.push(h)},count};};
 const Net={
 host(code,onMsg,onLeave,onReady){
  if(LOCAL){const bc=new BroadcastChannel(PFX+code);bc.onmessage=e=>{const m=e.data;if(m.to==='host')onMsg(m.from,m.d)};this.send=(k,d)=>bc.postMessage({to:k,d});onReady();return}
- if(!window.Peer){setNet('off','Không tải được thư viện kết nối');return}
- const conns={};let tries=0;
- const start=()=>{const peer=new Peer(PFX+code);
-  peer.on('open',()=>onReady());
-  peer.on('connection',c=>{c.on('open',()=>{conns[c.peer]=c});c.on('data',d=>onMsg(c.peer,d));c.on('close',()=>{delete conns[c.peer];onLeave(c.peer)})});
-  peer.on('disconnected',()=>{setNet('off','Mất kết nối, đang nối lại…');try{peer.reconnect()}catch(_){}});
-  peer.on('error',e=>{if(e.type==='unavailable-id'&&tries++<20){setNet('off','Đang mở lại phòng…');peer.destroy();setTimeout(start,3000)}else setNet('off','Lỗi kết nối: '+e.type)})};
- this.send=(k,d)=>{const c=conns[k];if(c&&c.open)try{c.send(d)}catch(_){}};start()},
+ if(!window.mqtt){setNet('off','Không tải được thư viện kết nối – tải lại trang');return}
+ const T=TOP(code),seen=new Set(),last={};let ready=false;
+ const M=Mesh(n=>{if(n){setNet('on',`Phòng đang mở · ${n}/${BROKERS.length} máy chủ`);if(!ready){ready=true;onReady()}}else setNet('off','Mất kết nối mạng, đang nối lại…')});
+ M.sub(T+'/h');
+ M.on((t,m)=>{if(t!==T+'/h'||!m||!m.from||!m.d)return;if(m.id){if(seen.has(m.id))return;seen.add(m.id);if(seen.size>800)seen.delete(seen.values().next().value)}
+  last[m.from]=Date.now();onMsg(m.from,m.d)});
+ this.send=(k,d)=>M.pub(T+'/c/'+k,d);
+ setInterval(()=>{M.pub(T+'/hb',{t:'hb',at:Date.now()});const now=Date.now();for(const k in last)if(now-last[k]>35000){delete last[k];onLeave(k)}},8000)},
 client(code,onMsg,onStatus){
- if(LOCAL){const key='c'+Math.random().toString(36).slice(2,9);const bc=new BroadcastChannel(PFX+code);bc.onmessage=e=>{if(e.data.to===key)onMsg(e.data.d)};this.send=d=>bc.postMessage({to:'host',from:key,d});setTimeout(()=>onStatus('open'),50);return}
- if(!window.Peer){onStatus('error','lib');return}
- const go=()=>{const peer=new Peer();peer.on('open',()=>{const c=peer.connect(PFX+code,{reliable:true});this.send=d=>{if(c.open)c.send(d)};
-  c.on('open',()=>onStatus('open'));c.on('data',onMsg);c.on('close',()=>{onStatus('closed');peer.destroy();setTimeout(go,3000)})});
-  peer.on('error',e=>{onStatus('error',e.type);if(e.type==='peer-unavailable'){peer.destroy();setTimeout(go,4000)}})};go()}};
-
+ if(this.code===code&&this.send){setTimeout(()=>onStatus('open'),0);this.onMsg=onMsg;this.onStatus=onStatus;return}
+ this.code=code;this.onMsg=onMsg;this.onStatus=onStatus;
+ if(LOCAL){const key='c'+Math.random().toString(36).slice(2,9);const bc=new BroadcastChannel(PFX+code);bc.onmessage=e=>{if(e.data.to===key)this.onMsg(e.data.d)};this.send=d=>bc.postMessage({to:'host',from:key,d});setTimeout(()=>this.onStatus('open'),50);return}
+ if(!window.mqtt){onStatus('error','lib');return}
+ const T=TOP(code);let key=ls.get('vh-ms-key-'+code);if(!key){key=rid(16);ls.set('vh-ms-key-'+code,key)}
+ let lastSeq=-1,hostAt=0,wasOpen=false;
+ const M=Mesh(n=>{if(n&&!wasOpen){wasOpen=true;this.onStatus('open')}else if(n)this.onStatus('re');else{wasOpen=false;this.onStatus('closed')}});
+ M.sub(T+'/c/'+key);M.sub(T+'/hb');
+ M.on((t,d)=>{if(t===T+'/hb'){hostAt=Date.now();return}if(t!==T+'/c/'+key||!d)return;hostAt=Date.now();
+  if(d.t==='v'&&d.v){if(typeof d.v.seq==='number'&&d.v.seq<=lastSeq&&d.v.seq>lastSeq-1000)return;lastSeq=d.v.seq}this.onMsg(d)});
+ this.send=d=>M.pub(T+'/h',{from:key,id:rid(10),d});
+ this.hostAlive=()=>Date.now()-hostAt<26000;
+ setInterval(()=>{if(M.count())this.send({t:'ping'})},10000)}};
 /* ======================= QUẢN TRÒ ======================= */
 let H=null,pub=false;
 const freshH=code=>({code,phase:'lobby',players:[],cnt:null,night:1,acts:{},awake:null,guardLast:null,pot:{save:1,kill:1},alpha:1,rage:false,lovers:null,pend:[],after:null,ann:'',log:[],votes:{},voting:false,tEnd:0,win:null});
@@ -204,11 +228,13 @@ const taskFor=p=>{
  return null};
 
 const saveH=()=>ls.set('vh-ms-host',H);
-const sync=()=>{saveH();renderHost();H.players.forEach(p=>{if(p.key)Net.send(p.key,{t:'v',v:viewFor(p)})})};
+const sendView=p=>{if(!p.key)return;H.seq=(H.seq||0)+1;const v=viewFor(p);v.seq=H.seq;Net.send(p.key,{t:'v',v})};
+const sync=()=>{saveH();renderHost();H.players.forEach(sendView)};
 const onMsg=(key,d)=>{if(!d||!d.t)return;
+ if(d.t==='ping'){const p=HK(key);if(p&&!p.online){p.online=true;sync()}return}
  if(d.t==='join'){const name=String(d.name||'').trim().slice(0,24);if(!name){Net.send(key,{t:'err',m:'Bạn chưa nhập tên.'});return}
   let p=HP(name);
-  if(p){if(p.online&&p.key!==key&&H.phase==='lobby'){Net.send(key,{t:'err',m:'Tên này đã có người dùng, hãy chọn tên khác.'});return}p.key=key;p.online=true}
+  if(p){if(p.online&&p.key!==key&&H.phase==='lobby'){Net.send(key,{t:'err',m:'Tên này đã có người dùng, hãy chọn tên khác.'});return}if(p.key===key&&p.online){sendView(p);return}p.key=key;p.online=true}
   else{if(H.phase!=='lobby'){Net.send(key,{t:'err',m:'Ván đã bắt đầu. Chờ ván sau nhé!'});return}if(H.players.length>=40){Net.send(key,{t:'err',m:'Phòng đã đủ 40 người.'});return}
    H.players.push({name,key,online:true,alive:true});H.cnt=null}
   sync();return}
@@ -216,7 +242,7 @@ const onMsg=(key,d)=>{if(!d||!d.t)return;
  if(d.t==='act'&&H.phase==='night'&&H.awake===d.k&&eligible(p,d.k)){act(d.k,d,p);sync();return}
  if(d.t==='vote'&&H.voting&&p.alive&&!p.mute){if(d.v&&HP(d.v)&&HP(d.v).alive)H.votes[p.name]=d.v;else delete H.votes[p.name];sync();return}
  if(d.t==='shoot'&&H.phase==='hunter'&&H.pend[0]===p.name){shoot(d.v);sync()}};
-const onLeave=key=>{const p=HK(key);if(p){p.online=false;sync()}};
+const onLeave=key=>{const p=HK(key);if(p&&p.online){p.online=false;saveH();renderHost()}};
 const act=(k,d,p)=>{const A=n=>n&&HP(n)&&HP(n).alive;
  if(k==='cupid'){if(A(d.a)&&A(d.b)&&d.a!==d.b){H.acts.cupid={a:d.a,b:d.b};H.awake=null}}
  else if(k==='baove'){if(A(d.v)&&d.v!==H.guardLast){H.acts.baove=d.v;H.awake=null}}
@@ -384,8 +410,13 @@ app.addEventListener('change',e=>{if(H)return;if(e.target.id==='psave')sel.save=
 const joinScreen=(code,err)=>{const saved=ls.get('vh-ms-me');app.innerHTML=`<div class="card" style="max-width:560px;margin:0 auto"><h1>Vào phòng ${esc(code)}</h1><p>Nhập tên của bạn để tham gia Ma sói Vươn Hạ.</p>${err?`<p class="bad">${esc(err)}</p>`:''}
  <form id="jf"><label for="jn">Tên của bạn</label><input type="text" id="jn" maxlength="24" autocomplete="nickname" value="${esc(saved&&saved.name||'')}" placeholder="Ví dụ: Minh Trân" required><div class="row" style="margin-top:12px"><button class="btn" type="submit">Vào phòng</button></div></form></div>`;
  $('jf').onsubmit=e=>{e.preventDefault();const name=$('jn').value.trim();if(!name)return;ls.set('vh-ms-me',{code,name});connect(code,name)}};
-const connect=(code,name)=>{me={code,name};app.innerHTML=`<div class="card" style="max-width:560px;margin:0 auto"><h2>Đang kết nối tới phòng ${esc(code)}…</h2><p class="note">Nếu chờ quá lâu, hãy kiểm tra quản trò đã mở phòng chưa.</p></div>`;setNet('','Đang kết nối…');
- Net.client(code,d=>{if(d.t==='v')onView(d.v);if(d.t==='err'){ls.del('vh-ms-me');V=null;joinScreen(code,d.m)}},(st,info)=>{if(st==='open'){setNet('on','Đã kết nối');Net.send({t:'join',name})}else if(st==='closed')setNet('off','Mất kết nối, đang nối lại…');else setNet('off',info==='peer-unavailable'?'Chưa thấy phòng – đang thử lại…':'Lỗi kết nối: '+info)})};
+let joinT=null,hostT=null;
+const connect=(code,name)=>{me={code,name};V=null;app.innerHTML=`<div class="card" style="max-width:560px;margin:0 auto"><h2>Đang kết nối tới phòng ${esc(code)}…</h2><p class="note" id="cwait">Đang kết nối máy chủ…</p></div>`;setNet('','Đang kết nối…');
+ const join=()=>Net.send({t:'join',name});
+ const startJoin=()=>{clearInterval(joinT);join();let n=0;joinT=setInterval(()=>{if(V&&V.me&&V.me.name===name){clearInterval(joinT);return}n++;join();const w=$('cwait');if(w)w.textContent=n>2?'Chưa thấy phòng. Kiểm tra quản trò đã mở phòng và mã phòng đúng chưa – trang vẫn đang tự thử lại…':'Đã kết nối, đang chờ quản trò…'},4000)};
+ Net.client(code,d=>{if(d.t==='v'){onView(d.v);setNet('on','Đã vào phòng')}if(d.t==='err'){clearInterval(joinT);ls.del('vh-ms-me');V=null;joinScreen(code,d.m)}},
+  (st,info)=>{if(st==='open'){setNet('on','Đã kết nối – đang vào phòng…');startJoin()}else if(st==='re'){}else if(st==='closed')setNet('off','Mất mạng, đang nối lại…');else setNet('off',info==='lib'?'Không tải được thư viện kết nối – tải lại trang':'Lỗi kết nối')});
+ clearInterval(hostT);hostT=setInterval(()=>{if(!Net.hostAlive||!V)return;if(!Net.hostAlive()){setNet('off','Mất liên lạc với quản trò – đang chờ…');join()}else if($('nettxt').textContent.startsWith('Mất liên lạc'))setNet('on','Đã vào phòng')},6000)};
 setInterval(ptick,500);
 
 /* ======================= TRANG ĐẦU ======================= */
