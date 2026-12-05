@@ -238,7 +238,7 @@ const onMsg=(key,d)=>{if(!d||!d.t)return;
   let p=HP(name);
   if(p){if(p.online&&p.key!==key&&H.phase==='lobby'&&Date.now()-(p.seen||0)<25000){Net.send(key,{t:'err',m:'Tên này đã có người dùng, hãy chọn tên khác (ví dụ thêm họ hoặc số).'});return}p.seen=Date.now();if(p.key===key&&p.online){sendView(p);return}p.key=key;p.online=true}
   else{if(H.phase!=='lobby'){Net.send(key,{t:'err',m:'Ván đã bắt đầu nên chưa vào được. Nhờ quản trò bấm "Chơi ván mới, giữ người chơi" rồi vào lại. Nếu bạn đã vào ván trước đó, hãy nhập đúng tên cũ.'});return}if(H.players.length>=40){Net.send(key,{t:'err',m:'Phòng đã đủ 40 người.'});return}
-   H.players.push({name,key,online:true,alive:true});H.cnt=null}
+   H.players.push({name,key,online:true,alive:true,seen:Date.now()});H.cnt=null}
   sync();return}
  const p=HK(key);if(!p)return;
  if(d.t==='act'&&H.phase==='night'&&H.awake===d.k&&eligible(p,d.k)){act(d.k,d,p);sync();return}
